@@ -1,0 +1,1900 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فريق نماء | مدرسة رحابا الثانوية الشاملة للبنين</title>
+<meta name="description" content="موقع فريق نماء — برنامج دمج التعلم الاجتماعي الانفعالي لتعزيز النمو الشامل للطلبة في مدرسة رحابا الثانوية الشاملة للبنين">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@300;400;500;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ============ RESET & TOKENS ============ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --deep:#0a2e26; --deep2:#0e3d32; --teal:#12715c; --teal2:#1a8a70;
+  --gold:#c9a227; --gold2:#e6c15c; --gold3:#f3dfa0;
+  --cream:#f8f4ea; --paper:#fffdf7; --ink:#152420; --mut:#5c6f68; --line:#e6dfcd;
+  --sh:0 24px 55px -22px rgba(10,46,38,.28);
+  --r:22px;
+  --font-h:'Cairo',sans-serif; --font-b:'Tajawal',sans-serif; --font-q:'Amiri',serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-b);background:var(--cream);color:var(--ink);line-height:1.75;overflow-x:hidden}
+h1,h2,h3,h4{font-family:var(--font-h);line-height:1.35}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+input,select,textarea{font-family:inherit;font-size:1rem}
+::selection{background:var(--gold2);color:var(--deep)}
+.container{width:min(1220px,92%);margin-inline:auto}
+section{padding:96px 0;position:relative}
+.muted{color:var(--mut)}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.05;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");}
+
+/* ============ BUTTONS ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--font-h);font-weight:700;
+  border-radius:999px;padding:13px 30px;font-size:1rem;transition:.28s cubic-bezier(.2,.8,.3,1);border:1.5px solid transparent;white-space:nowrap}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--deep);box-shadow:0 12px 26px -12px rgba(201,162,39,.7)}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 18px 34px -12px rgba(201,162,39,.85)}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-teal:hover{background:var(--teal2);transform:translateY(-3px)}
+.btn-ghost{border-color:rgba(255,255,255,.5);color:#fff;background:rgba(255,255,255,.06);backdrop-filter:blur(6px)}
+.btn-ghost:hover{background:rgba(255,255,255,.16)}
+.btn-ghost.dark{border-color:var(--teal);color:var(--teal);background:transparent}
+.btn-ghost.dark:hover{background:var(--teal);color:#fff}
+.btn-wa{background:#1faa55;color:#fff}
+.btn-wa:hover{background:#23c061;transform:translateY(-3px)}
+.btn.sm{padding:9px 20px;font-size:.9rem}
+.btn.big{padding:16px 42px;font-size:1.1rem}
+.btn.full{width:100%}
+.linklike{color:var(--teal);font-weight:700;text-decoration:underline;font-size:.85rem}
+
+/* ============ FORMS ============ */
+.field{margin-bottom:16px;text-align:right}
+.field label{display:block;font-weight:700;font-size:.92rem;margin-bottom:6px;color:var(--deep)}
+.field input,.field select,.field textarea{width:100%;padding:13px 16px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);transition:.25s;font-family:var(--font-b)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(18,113,92,.12)}
+.field textarea{resize:vertical;min-height:90px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 18px}
+.emotion-chip{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:.95rem;transition:.22s;color:var(--ink)}
+.emotion-chip i{width:12px;height:12px;border-radius:50%;flex:none}
+.emotion-chip:hover{transform:translateY(-2px);border-color:var(--teal)}
+.emotion-chip.on{border-color:var(--deep);background:var(--deep);color:#fff;box-shadow:0 10px 22px -10px rgba(10,46,38,.5)}
+.badge-n{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:999px;background:#d64541;color:#fff;font-size:.75rem;padding:0 6px;font-weight:800}
+
+/* ============ PRELOADER ============ */
+#preloader{position:fixed;inset:0;z-index:9999;background:var(--deep);display:flex;align-items:center;justify-content:center;transition:opacity .7s,visibility .7s}
+#preloader.hide{opacity:0;visibility:hidden}
+.pre-in{text-align:center;color:var(--cream)}
+.pre-in svg{width:86px;height:86px;color:var(--gold2);margin-inline:auto}
+.pre-in svg path{stroke-dasharray:120;stroke-dashoffset:120;animation:grow 1.6s ease forwards}
+.pre-in svg circle{stroke-dasharray:140;stroke-dashoffset:140;animation:grow 1.4s ease forwards}
+@keyframes grow{to{stroke-dashoffset:0}}
+.pre-in b{display:block;font-family:var(--font-h);font-size:2.4rem;font-weight:900;margin-top:10px;letter-spacing:1px}
+.pre-in span{font-size:.95rem;color:#bcd6cc}
+
+/* ============ HEADER ============ */
+#siteHeader{position:fixed;top:0;right:0;left:0;z-index:100;transition:.35s;padding:18px 0}
+#siteHeader.scrolled{background:rgba(10,46,38,.92);backdrop-filter:blur(14px);padding:10px 0;box-shadow:0 10px 30px -15px rgba(0,0,0,.5)}
+.head-in{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;color:#fff}
+.brand svg{width:44px;height:44px;color:var(--gold2);flex:none}
+.brand b{font-family:var(--font-h);font-size:1.5rem;font-weight:900;display:block;line-height:1.1}
+.brand small{display:block;font-size:.68rem;color:#bcd6cc;font-weight:400}
+.nav-links{display:flex;gap:26px}
+.nav-links a{color:#dcebe4;font-weight:500;font-size:.98rem;position:relative;padding:4px 0;transition:.25s}
+.nav-links a::after{content:'';position:absolute;bottom:0;right:0;width:0;height:2px;background:var(--gold2);transition:.3s;border-radius:2px}
+.nav-links a:hover{color:#fff}
+.nav-links a:hover::after{width:100%}
+.head-actions{display:flex;align-items:center;gap:12px}
+.burger{display:none;color:#fff;padding:6px}
+.burger svg{width:28px;height:28px}
+.mobile-menu{position:fixed;inset:0;z-index:99;background:linear-gradient(160deg,var(--deep),var(--deep2));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;opacity:0;visibility:hidden;transition:.4s}
+.mobile-menu.open{opacity:1;visibility:visible}
+.mobile-menu a{color:#fff;font-family:var(--font-h);font-size:1.5rem;font-weight:700;padding:12px;transition:.25s}
+.mobile-menu a:hover{color:var(--gold2);transform:translateX(-6px)}
+.mobile-menu .btn{margin-top:18px}
+
+/* ============ HERO ============ */
+.hero{min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;position:relative;overflow:hidden;padding:140px 0 90px}
+.hero-bg{position:absolute;inset:-6%;background:url('https://www.designarena.ai/u/444e7b64-982e-47a0-8fe2-60abde589a1f') center/cover no-repeat;animation:kenburns 26s ease-in-out infinite alternate;will-change:transform}
+@keyframes kenburns{from{transform:scale(1) translateY(0)}to{transform:scale(1.1) translateY(-2%)}}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,38,31,.82) 0%,rgba(10,46,38,.68) 45%,rgba(8,38,31,.94) 100%)}
+.hero-overlay::after{content:'';position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 38%,rgba(230,193,92,.16),transparent 70%)}
+.hero-content{position:relative;z-index:2;max-width:900px}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(230,193,92,.5);color:var(--gold3);border-radius:999px;padding:8px 22px;font-size:.9rem;font-weight:700;background:rgba(230,193,92,.08);backdrop-filter:blur(4px)}
+.hero-badge i{width:8px;height:8px;border-radius:50%;background:var(--gold2);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(230,193,92,.6)}50%{box-shadow:0 0 0 8px rgba(230,193,92,0)}}
+.hero h1{font-size:clamp(3.4rem,9vw,6.4rem);font-weight:900;margin:22px 0 4px;background:linear-gradient(120deg,#fff 20%,var(--gold2) 60%,#fff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 30px 60px rgba(0,0,0,.3)}
+.hero .hero-sub{font-family:var(--font-h);font-size:clamp(1.15rem,3vw,1.7rem);font-weight:700;color:#eaf4ef}
+.hero .hero-desc{max-width:640px;margin:18px auto 0;color:#c4dcd1;font-size:1.08rem}
+.cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.hero-chips{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:44px}
+.hchip{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px);border-radius:18px;padding:12px 22px;text-align:right}
+.hchip .ic{width:40px;height:40px;border-radius:12px;background:rgba(230,193,92,.15);display:flex;align-items:center;justify-content:center;color:var(--gold2);flex:none}
+.hchip .ic svg{width:20px;height:20px}
+.hchip b{font-family:var(--font-h);font-size:1.35rem;display:block;line-height:1.1;color:#fff}
+.hchip span{font-size:.78rem;color:#b9d4c9}
+.scroll-ind{position:absolute;bottom:26px;right:50%;transform:translateX(50%);z-index:2;color:#cfe4da;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.75rem}
+.scroll-ind i{width:1.5px;height:44px;background:linear-gradient(var(--gold2),transparent);display:block;animation:drop 1.8s infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ============ MARQUEE ============ */
+.marquee{background:var(--gold);color:var(--deep);overflow:hidden;padding:13px 0;transform:rotate(-1deg) scale(1.02);margin-top:-30px;position:relative;z-index:3;box-shadow:0 14px 30px -18px rgba(0,0,0,.4)}
+.marquee-track{display:flex;gap:44px;width:max-content;animation:marq 32s linear infinite;font-family:var(--font-h);font-weight:800;font-size:1.02rem;direction:ltr}
+.marquee-track span{display:flex;align-items:center;gap:44px;white-space:nowrap}
+.marquee-track em{font-style:normal;opacity:.55}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ============ SECTION HEADS ============ */
+.sec-head{text-align:center;max-width:680px;margin:0 auto 56px}
+.kicker{display:inline-flex;align-items:center;gap:10px;color:var(--teal);font-weight:800;font-size:.9rem;letter-spacing:.5px}
+.kicker::before,.kicker::after{content:'';width:34px;height:2px;background:var(--gold);border-radius:2px}
+.sec-head h2{font-size:clamp(1.9rem,4.5vw,2.9rem);font-weight:900;color:var(--deep);margin:10px 0 12px}
+.sec-head p{color:var(--mut)}
+.on-dark .sec-head h2,.on-dark .sec-head p{color:#fff}
+.on-dark .sec-head p{color:#b9d4c9}
+.on-dark .kicker{color:var(--gold2)}
+
+/* ============ DAILY TIP ============ */
+.tip-strip{padding:0;margin-top:-10px}
+.tip-card{max-width:860px;margin:-58px auto 0;position:relative;z-index:4;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:26px 34px;display:flex;align-items:center;gap:20px}
+.tip-card .ic{width:54px;height:54px;flex:none;border-radius:16px;background:linear-gradient(135deg,var(--gold2),var(--gold));display:flex;align-items:center;justify-content:center;color:var(--deep)}
+.tip-card .ic svg{width:26px;height:26px}
+.tip-card b{font-family:var(--font-h);color:var(--deep)}
+.tip-card p{color:var(--ink);font-weight:500}
+
+/* ============ ABOUT ============ */
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.about-text h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:900;color:var(--deep);margin-bottom:18px}
+.about-text h2 em{font-style:normal;color:var(--teal);position:relative}
+.about-text h2 em::after{content:'';position:absolute;bottom:2px;right:0;left:0;height:8px;background:var(--gold3);z-index:-1;border-radius:4px}
+.about-text p{color:var(--mut);margin-bottom:16px}
+.pillars{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:26px}
+.pillar{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;transition:.3s}
+.pillar:hover{transform:translateY(-4px);box-shadow:var(--sh);border-color:var(--gold2)}
+.pillar .ic{width:42px;height:42px;flex:none;border-radius:12px;background:rgba(18,113,92,.1);color:var(--teal);display:flex;align-items:center;justify-content:center}
+.pillar .ic svg{width:21px;height:21px}
+.pillar b{font-family:var(--font-h);font-size:.98rem;color:var(--deep);display:block}
+.pillar span{font-size:.82rem;color:var(--mut);line-height:1.5;display:block}
+.school-card{position:relative}
+.school-card .frame{border-radius:28px;overflow:hidden;box-shadow:var(--sh);position:relative;transform:rotate(1.5deg);transition:.4s}
+.school-card .frame:hover{transform:rotate(0)}
+.school-card img{width:100%;height:480px;object-fit:cover}
+.school-card .cap{position:absolute;bottom:18px;right:18px;left:18px;background:rgba(10,46,38,.82);backdrop-filter:blur(8px);color:#fff;border-radius:16px;padding:14px 20px;display:flex;align-items:center;gap:12px}
+.school-card .cap svg{width:22px;height:22px;color:var(--gold2);flex:none}
+.school-card .cap b{font-family:var(--font-h)}
+.school-card .cap span{display:block;font-size:.78rem;color:#b9d4c9}
+.school-card::before{content:'';position:absolute;inset:26px -16px -16px 26px;border:2px solid var(--gold2);border-radius:28px;z-index:-1}
+
+/* ============ STATS ============ */
+.stats-strip{background:linear-gradient(135deg,var(--deep),var(--deep2));padding:64px 0;position:relative;overflow:hidden}
+.stats-strip::before{content:'';position:absolute;inset:0;background:radial-gradient(50% 80% at 80% 20%,rgba(230,193,92,.12),transparent 60%)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative}
+.stat{text-align:center;color:#fff;padding:18px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);transition:.3s}
+.stat:hover{transform:translateY(-5px);background:rgba(255,255,255,.09)}
+.stat b{font-family:var(--font-h);font-size:clamp(2rem,4.5vw,2.9rem);font-weight:900;color:var(--gold2);display:block;line-height:1.2}
+.stat span{color:#b9d4c9;font-size:.92rem}
+
+/* ============ WHEEL ============ */
+.wheel-sec{background:radial-gradient(70% 90% at 50% 0%,#11463a,var(--deep) 70%);color:#fff;overflow:hidden}
+.feel-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.wheel-wrap{position:relative;max-width:520px;margin-inline:auto;width:100%}
+#wheelSvg{width:100%;height:auto;filter:drop-shadow(0 30px 50px rgba(0,0,0,.4))}
+.wheel-seg{cursor:pointer;transition:.25s;stroke:var(--deep);stroke-width:2}
+.wheel-seg:hover{filter:brightness(1.18)}
+.wheel-seg.sel{filter:brightness(1.22) saturate(1.2);stroke:#fff;stroke-width:3.5}
+.wheel-label{fill:#fff;font-family:var(--font-h);font-weight:800;font-size:19px;text-anchor:middle;dominant-baseline:middle;text-shadow:0 1px 4px rgba(0,0,0,.45)}
+.wheel-center{position:absolute;top:50%;right:50%;transform:translate(50%,-50%);width:31%;aspect-ratio:1;border-radius:50%;background:linear-gradient(160deg,#fff,var(--cream));color:var(--deep);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;box-shadow:inset 0 0 0 5px rgba(201,162,39,.35),0 10px 30px rgba(0,0,0,.35);padding:8px}
+.wheel-center b{font-family:var(--font-h);font-size:clamp(.95rem,2.4vw,1.35rem);font-weight:900}
+.wheel-center span{font-size:clamp(.6rem,1.6vw,.75rem);color:var(--mut)}
+.feel-form{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:26px;padding:34px;backdrop-filter:blur(8px)}
+.feel-form h3{font-size:1.4rem;font-weight:800;margin-bottom:6px;color:var(--gold3)}
+.feel-form>p{color:#b9d4c9;font-size:.95rem;margin-bottom:20px}
+.feel-form .field label{color:#dcebe4}
+.feel-form .field input,.feel-form .field select{background:rgba(255,255,255,.92)}
+.feel-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.advice-card{display:none;margin-top:26px;background:var(--paper);color:var(--ink);border-radius:24px;padding:30px 34px;box-shadow:var(--sh);border-right:6px solid var(--gold);animation:fadeUp .6s both}
+.advice-card.show{display:block}
+.advice-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.advice-head .dot{width:18px;height:18px;border-radius:50%;flex:none;box-shadow:0 0 0 5px rgba(0,0,0,.06)}
+.advice-head h3{color:var(--deep);font-size:1.3rem}
+.advice-intro{color:var(--mut);font-weight:500;margin-bottom:14px}
+.advice-card ul{list-style:none;margin-bottom:16px}
+.advice-card li{padding:9px 0 9px 0;border-bottom:1px dashed var(--line);display:flex;gap:10px;align-items:flex-start;font-size:.98rem}
+.advice-card li::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--teal);flex:none;margin-top:10px}
+.advice-sign{font-family:var(--font-q);color:var(--teal);font-size:1.05rem;margin-bottom:18px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+/* ============ GAMES ============ */
+.games-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.game-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px;transition:.35s;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.game-card::before{content:'';position:absolute;top:0;right:0;left:0;height:5px;background:linear-gradient(90deg,var(--teal),var(--gold2));opacity:0;transition:.3s}
+.game-card:hover{transform:translateY(-8px);box-shadow:var(--sh)}
+.game-card:hover::before{opacity:1}
+.g-icon{width:60px;height:60px;border-radius:18px;background:linear-gradient(135deg,rgba(18,113,92,.12),rgba(201,162,39,.15));color:var(--teal);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.g-icon svg{width:30px;height:30px}
+.game-card h3{font-size:1.25rem;color:var(--deep);margin-bottom:8px}
+.game-card p{color:var(--mut);font-size:.93rem;flex:1}
+.g-tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+.g-tags span{font-size:.75rem;font-weight:700;background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--mut)}
+.journey-cta{text-align:center;margin-top:46px}
+
+/* ============ TEAM ============ */
+.team-sec{background:linear-gradient(180deg,var(--cream),#f1ecdd)}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.member-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:32px 22px 26px;text-align:center;transition:.35s;position:relative}
+.member-card:hover{transform:translateY(-8px);box-shadow:var(--sh);border-color:var(--gold2)}
+.member-card.admin{border-color:var(--gold);background:linear-gradient(180deg,#fffdf4,#fff)}
+.admin-ribbon{position:absolute;top:16px;right:-1px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--deep);font-size:.7rem;font-weight:800;padding:4px 14px;border-radius:999px 0 0 999px;font-family:var(--font-h)}
+.avatar{width:86px;height:86px;border-radius:28px;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--font-h);font-weight:900;font-size:1.6rem;position:relative;box-shadow:0 14px 28px -12px rgba(10,46,38,.45)}
+.avatar .crown{position:absolute;top:-12px;left:-8px;width:28px;height:28px;color:var(--gold);filter:drop-shadow(0 3px 5px rgba(0,0,0,.3))}
+.member-card h3{font-size:1.08rem;color:var(--deep)}
+.member-card .role{color:var(--teal);font-weight:700;font-size:.86rem;margin:4px 0 18px;min-height:2.6em;display:flex;align-items:center;justify-content:center}
+.member-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+
+/* ============ THANKS ============ */
+.thanks-sec{background:linear-gradient(135deg,var(--deep),#123f33);color:#fff;overflow:hidden;position:relative}
+.thanks-sec::before,.thanks-sec::after{content:'';position:absolute;border-radius:50%;border:1.5px solid rgba(230,193,92,.25)}
+.thanks-sec::before{width:420px;height:420px;top:-180px;left:-140px}
+.thanks-sec::after{width:300px;height:300px;bottom:-140px;right:-100px}
+.thanks-box{max-width:820px;margin-inline:auto;text-align:center;position:relative;z-index:2}
+.thanks-box .laurel{width:74px;height:74px;margin:0 auto 22px;color:var(--gold2)}
+.thanks-box h2{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:900;color:var(--gold3);margin-bottom:20px}
+.thanks-box .quote{font-family:var(--font-q);font-size:clamp(1.2rem,2.8vw,1.6rem);line-height:2;color:#f3eee0;margin-bottom:22px}
+.thanks-box p{color:#b9d4c9;max-width:640px;margin-inline:auto}
+.thanks-box .sig{margin-top:26px;display:inline-block;border-top:1px solid rgba(230,193,92,.4);padding-top:14px;font-family:var(--font-h);font-weight:700;color:var(--gold2)}
+
+/* ============ CONTACT ============ */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.contact-card{background:#fff;border:1px solid var(--line);border-radius:26px;padding:38px;transition:.3s}
+.contact-card:hover{box-shadow:var(--sh)}
+.contact-card .ic{width:56px;height:56px;border-radius:16px;background:rgba(18,113,92,.1);color:var(--teal);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.contact-card .ic svg{width:27px;height:27px}
+.contact-card h3{color:var(--deep);font-size:1.3rem;margin-bottom:8px}
+.contact-card>p{color:var(--mut);font-size:.95rem;margin-bottom:20px}
+.track-row{display:flex;gap:10px}
+.track-row input{flex:1;padding:13px 16px;border:1.5px solid var(--line);border-radius:14px;font-family:var(--font-h);font-weight:700;letter-spacing:1px}
+.track-row input:focus{outline:none;border-color:var(--teal)}
+#trackResult{margin-top:20px}
+.track-empty{background:#fdf3f3;border:1px solid #f0d3d3;color:#a33;border-radius:14px;padding:14px 18px;font-size:.92rem}
+.track-card{background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:22px}
+
+/* ============ FOOTER ============ */
+footer{background:var(--deep);color:#b9d4c9;padding:70px 0 0}
+.f-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:44px;padding-bottom:50px}
+.f-grid h4{color:#fff;font-size:1.1rem;margin-bottom:16px}
+.f-brand{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.f-brand svg{width:44px;height:44px;color:var(--gold2)}
+.f-brand b{color:#fff;font-family:var(--font-h);font-size:1.3rem;display:block}
+.f-links a{display:block;padding:6px 0;transition:.25s}
+.f-links a:hover{color:var(--gold2);transform:translateX(-5px)}
+.f-contact p{display:flex;gap:10px;align-items:center;padding:6px 0}
+.f-contact svg{width:18px;height:18px;color:var(--gold2);flex:none}
+.f-contact a{color:var(--gold2);font-weight:700}
+.f-visits{margin-top:18px;display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px 18px}
+.f-visits b{color:var(--gold2);font-family:var(--font-h);font-size:1.2rem}
+.f-bottom{border-top:1px solid rgba(255,255,255,.1);padding:20px 0;text-align:center;font-size:.88rem}
+.f-bottom b{color:var(--gold2)}
+
+/* ============ MODALS ============ */
+.modal-backdrop{position:fixed;inset:0;z-index:400;background:rgba(8,32,26,.7);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:.35s}
+.modal-backdrop.open{opacity:1;visibility:visible}
+.modal{background:var(--paper);border-radius:26px;width:min(520px,100%);max-height:90vh;overflow-y:auto;padding:38px;position:relative;transform:translateY(30px) scale(.97);transition:.4s cubic-bezier(.2,.8,.3,1);box-shadow:0 40px 80px -30px rgba(0,0,0,.5)}
+.modal-backdrop.open .modal{transform:none}
+.modal-x{position:absolute;top:16px;left:16px;width:38px;height:38px;border-radius:12px;background:var(--cream);display:flex;align-items:center;justify-content:center;color:var(--mut);transition:.25s}
+.modal-x:hover{background:#f0d3d3;color:#a33}
+.modal-x svg{width:18px;height:18px}
+.modal h3.m-title{font-size:1.45rem;color:var(--deep);margin-bottom:4px}
+.modal .m-sub{color:var(--mut);font-size:.92rem;margin-bottom:22px}
+.auth-note{background:rgba(201,162,39,.1);border:1px solid rgba(201,162,39,.35);color:#7a5f10;border-radius:14px;padding:12px 16px;font-size:.9rem;margin-bottom:18px}
+.msg-done{text-align:center;padding:14px 0}
+.msg-done .code-big{font-family:var(--font-h);font-size:2rem;font-weight:900;letter-spacing:3px;color:var(--teal);background:rgba(18,113,92,.08);border:2px dashed var(--teal);border-radius:16px;padding:14px;margin:16px 0;direction:ltr}
+.done-check{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;animation:popIn .5s cubic-bezier(.2,1.4,.4,1) both}
+.done-check svg{width:40px;height:40px}
+@keyframes popIn{from{transform:scale(0)}to{transform:scale(1)}}
+
+/* ============ DASHBOARD ============ */
+.dash{position:fixed;inset:0;z-index:500;background:var(--cream);display:flex;flex-direction:column;transform:translateY(100%);transition:.45s cubic-bezier(.2,.8,.3,1);visibility:hidden}
+.dash.open{transform:none;visibility:visible}
+.dash-top{background:linear-gradient(135deg,var(--deep),var(--deep2));color:#fff;padding:18px 4%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.dash-user{display:flex;align-items:center;gap:14px}
+.dash-user .avatar{width:54px;height:54px;border-radius:16px;font-size:1.1rem;margin:0}
+.dash-user b{font-family:var(--font-h);font-size:1.15rem;display:block}
+.dash-user span{font-size:.82rem;color:#b9d4c9}
+.dash-actions{display:flex;gap:10px}
+.dash-actions .btn-ghost{border-color:rgba(255,255,255,.3)}
+.dash-tabs{display:flex;gap:6px;padding:12px 4%;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;flex:none}
+.dash-tab{padding:10px 20px;border-radius:999px;font-weight:700;font-size:.92rem;color:var(--mut);white-space:nowrap;transition:.25s;display:flex;align-items:center;gap:8px}
+.dash-tab:hover{background:var(--cream)}
+.dash-tab.on{background:var(--deep);color:#fff}
+.dash-body{flex:1;overflow-y:auto;padding:30px 4% 60px}
+.msg-list{display:grid;gap:12px;max-width:860px}
+.msg-item{text-align:right;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:18px 22px;transition:.25s;width:100%}
+.msg-item:hover{border-color:var(--teal);transform:translateX(-4px)}
+.msg-item.unread{border-right:5px solid var(--gold)}
+.msg-item-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.msg-item-top b{font-family:var(--font-h);color:var(--deep)}
+.msg-time{font-size:.78rem;color:var(--mut)}
+.msg-item-sub{font-size:.82rem;color:var(--teal);font-weight:700;display:flex;gap:10px;align-items:center}
+.rep-n{background:rgba(18,113,92,.1);border-radius:999px;padding:2px 10px;font-size:.72rem}
+.msg-snip{color:var(--mut);font-size:.9rem;margin-top:6px}
+.back-btn{display:inline-flex;align-items:center;gap:6px;color:var(--teal);font-weight:800;margin-bottom:18px;font-size:.95rem}
+.back-btn:hover{text-decoration:underline}
+.msg-detail{max-width:760px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px}
+.msg-detail-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-bottom:1px dashed var(--line);padding-bottom:14px;margin-bottom:18px;flex-wrap:wrap}
+.msg-detail-head h3{color:var(--deep)}
+.msg-detail-head p{font-size:.85rem;color:var(--mut)}
+.bubble-msg{border-radius:16px;padding:14px 18px;margin-bottom:12px;max-width:88%;line-height:1.8;position:relative}
+.bubble-msg.student{background:var(--cream);border:1px solid var(--line)}
+.bubble-msg.me{background:rgba(18,113,92,.09);border:1px solid rgba(18,113,92,.25);margin-right:auto}
+.rep-by{display:block;font-size:.75rem;font-weight:800;color:var(--teal);margin-bottom:4px}
+.rep-time{display:block;font-size:.7rem;color:var(--mut);margin-top:6px;text-align:left}
+.msg-phone{font-size:.9rem;margin:10px 0 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.reply-box{border-top:1px dashed var(--line);padding-top:18px;margin-top:8px}
+.reply-box textarea{width:100%;padding:13px 16px;border:1.5px solid var(--line);border-radius:14px;margin-bottom:12px;resize:vertical}
+.reply-box textarea:focus{outline:none;border-color:var(--teal)}
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:960px}
+.set-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px}
+.set-card h3{color:var(--deep);margin-bottom:8px}
+.set-card .muted{font-size:.88rem;margin-bottom:16px}
+.ov-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:26px}
+.stat-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;text-align:center;transition:.3s}
+.stat-card:hover{transform:translateY(-4px);box-shadow:var(--sh)}
+.stat-card b{font-family:var(--font-h);font-size:2rem;color:var(--teal);display:block}
+.stat-card span{font-size:.85rem;color:var(--mut)}
+.ov-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:34px}
+.ov-sub{color:var(--deep);margin-bottom:14px}
+.table-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;overflow:hidden}
+.table-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.table-head h3{color:var(--deep)}
+.table-wrap{overflow:auto;border:1px solid #cfd8d2;border-radius:12px;max-height:480px}
+table.excel{border-collapse:collapse;width:100%;font-size:.85rem;min-width:640px}
+table.excel th{background:#14532d;color:#fff;padding:10px 12px;text-align:right;position:sticky;top:0;font-family:var(--font-h);white-space:nowrap}
+table.excel td{border:1px solid #dfe7e1;padding:8px 12px;white-space:nowrap;max-width:280px;overflow:hidden;text-overflow:ellipsis}
+table.excel tbody tr:nth-child(even){background:#f4f8f5}
+table.excel tbody tr:hover{background:#e8f3ee}
+.empty-cell{text-align:center;color:var(--mut);padding:30px!important}
+.empty{ text-align:center;padding:60px 20px;color:var(--mut)}
+.empty svg{width:60px;height:60px;color:var(--line);margin:0 auto 14px}
+
+/* ============ GAME OVERLAY ============ */
+.game-overlay{position:fixed;inset:0;z-index:600;background:linear-gradient(160deg,#0c352b,var(--deep));display:flex;flex-direction:column;transform:scale(1.04);opacity:0;visibility:hidden;transition:.4s}
+.game-overlay.open{transform:none;opacity:1;visibility:visible}
+.game-top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 4%;color:#fff;border-bottom:1px solid rgba(255,255,255,.1);flex-wrap:wrap}
+.game-top h3{font-size:1.25rem;color:var(--gold3)}
+.game-player-chip{font-size:.82rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:6px 16px}
+.game-close{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.1);color:#fff;display:flex;align-items:center;justify-content:center;transition:.25s}
+.game-close:hover{background:#d64541}
+.game-close svg{width:18px;height:18px}
+.game-body{flex:1;overflow-y:auto;padding:34px 4% 60px;color:#fff}
+.flow{max-width:640px;margin-inline:auto;text-align:center}
+.flow h3{font-size:1.4rem;color:var(--gold3);margin:18px 0 12px}
+.flow .field{text-align:right}
+.flow .field label{color:#dcebe4}
+.player-chip{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:10px 22px;font-weight:700;margin-bottom:8px}
+.player-chip .linklike{color:var(--gold2)}
+.flow-note{color:#b9d4c9;margin-bottom:20px}
+.rec-card{background:rgba(255,255,255,.07);border:1.5px solid rgba(230,193,92,.4);border-radius:26px;padding:36px;margin-bottom:26px}
+.rec-icon{width:76px;height:76px;border-radius:22px;background:rgba(230,193,92,.15);color:var(--gold2);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.rec-icon svg{width:40px;height:40px}
+.rec-card h3{margin-top:0}
+.rec-card p{color:#b9d4c9;margin-bottom:22px}
+.flow-or{color:#8fb3a5;font-size:.88rem;margin-bottom:14px}
+.mini-games{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.mini-game{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px 10px;color:#fff;display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:700;font-size:.85rem;transition:.25s}
+.mini-game:hover{background:rgba(230,193,92,.15);border-color:var(--gold2);transform:translateY(-3px)}
+.mini-game svg{width:26px;height:26px;color:var(--gold2)}
+.game-stage{max-width:760px;margin-inline:auto}
+.result-chip{display:inline-block;background:rgba(230,193,92,.15);border:1px solid rgba(230,193,92,.4);color:var(--gold3);border-radius:999px;padding:8px 22px;font-weight:700;margin-bottom:8px}
+.stars{display:flex;gap:8px;direction:ltr;justify-content:flex-end}
+.star{color:rgba(255,255,255,.25);transition:.2s}
+.star svg{width:34px;height:34px}
+.star:hover{transform:scale(1.15)}
+.star.on{color:var(--gold2)}
+.done-screen{padding:30px 0}
+.done-screen h3{font-size:1.7rem}
+.done-screen p{color:#b9d4c9;margin:10px 0 26px}
+.done-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+/* breathing */
+.breath-stage{text-align:center;padding:20px 0}
+.breath-circle{width:230px;height:230px;border-radius:50%;margin:30px auto;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,rgba(230,193,92,.85),rgba(18,113,92,.9));box-shadow:0 0 90px rgba(230,193,92,.35),inset 0 0 40px rgba(255,255,255,.2);transition:transform 4s ease-in-out;color:#fff;font-family:var(--font-h);font-size:1.5rem;font-weight:900}
+.breath-dots{display:flex;gap:10px;justify-content:center;margin:22px 0}
+.breath-dots i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.2);transition:.3s}
+.breath-dots i.on{background:var(--gold2);transform:scale(1.25)}
+.breath-hint{color:#b9d4c9;font-size:.92rem;margin-bottom:24px}
+/* memory */
+.mem-head{display:flex;justify-content:space-between;font-weight:800;color:var(--gold3);margin-bottom:16px;font-family:var(--font-h)}
+.mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:560px;margin-inline:auto}
+.mem-card{aspect-ratio:1;position:relative;transform-style:preserve-3d;transition:transform .5s;border-radius:16px}
+.mem-card.flip{transform:rotateY(180deg)}
+.mem-face{position:absolute;inset:0;border-radius:16px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;font-family:var(--font-h);font-weight:900}
+.mem-back{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);color:rgba(255,255,255,.5);font-size:.85rem}
+.mem-front{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--deep);transform:rotateY(180deg);font-size:1.15rem}
+.mem-card.done .mem-front{background:linear-gradient(135deg,var(--teal2),var(--teal));color:#fff;box-shadow:0 0 24px rgba(26,138,112,.5)}
+.game-win{text-align:center;margin-top:28px;background:rgba(255,255,255,.07);border:1px solid rgba(230,193,92,.4);border-radius:22px;padding:28px}
+.game-win h4{font-size:1.3rem;color:var(--gold3);margin-bottom:6px}
+.game-win p{color:#b9d4c9;margin-bottom:18px}
+/* gratitude */
+.grat-q{color:#dcebe4;margin-bottom:14px}
+.grat-row{display:flex;gap:10px;max-width:520px;margin:0 auto 26px}
+.grat-row input{flex:1;padding:13px 16px;border-radius:14px;border:1.5px solid rgba(255,255,255,.25);background:rgba(255,255,255,.92)}
+.grat-row input:focus{outline:none;border-color:var(--gold2)}
+.garden{display:flex;gap:18px;justify-content:center;align-items:flex-end;min-height:190px;border-bottom:3px solid rgba(255,255,255,.25);padding-bottom:6px;flex-wrap:wrap}
+.flower{display:flex;flex-direction:column;align-items:center;gap:4px;max-width:130px}
+.flower svg{width:64px;height:96px}
+.flower span{font-size:.78rem;color:var(--gold3);font-weight:700;text-align:center}
+.flower.pop{animation:popIn .6s cubic-bezier(.2,1.4,.4,1) both}
+/* bubbles */
+.bub-top{display:flex;justify-content:space-between;font-family:var(--font-h);font-weight:800;color:var(--gold3);margin-bottom:6px}
+.bub-hint{color:#b9d4c9;font-size:.88rem;margin-bottom:14px;text-align:center}
+.bub-area{position:relative;height:400px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:22px;overflow:hidden}
+.bubble{position:absolute;bottom:-80px;min-width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-family:var(--font-h);font-size:.95rem;padding:10px;animation:rise linear forwards;transition:transform .15s;color:#fff}
+.bubble.neg{background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.45),rgba(214,69,65,.85));box-shadow:0 0 26px rgba(214,69,65,.4)}
+.bubble.pos{background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.5),rgba(26,138,112,.9));box-shadow:0 0 26px rgba(26,138,112,.4)}
+.bubble:hover{transform:scale(1.08)}
+.bubble.pop{transform:scale(1.5);opacity:0;transition:.18s}
+@keyframes rise{to{transform:translateY(-540px)}}
+/* quiz */
+.quiz{max-width:600px;margin-inline:auto}
+.quiz-prog{color:var(--gold2);font-weight:800;font-family:var(--font-h);margin-bottom:12px}
+.quiz-q{font-size:1.35rem;color:#fff;margin-bottom:22px;line-height:1.7}
+.quiz-opts{display:grid;gap:10px}
+.quiz-opt{text-align:right;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.16);color:#fff;border-radius:14px;padding:14px 20px;font-size:1rem;font-weight:700;transition:.25s}
+.quiz-opt:hover:not(:disabled){border-color:var(--gold2);background:rgba(230,193,92,.12)}
+.quiz-opt.ok{background:rgba(26,138,112,.3);border-color:var(--teal2)}
+.quiz-opt.bad{background:rgba(214,69,65,.25);border-color:#d64541}
+.quiz-fb{margin-top:16px;font-weight:800;min-height:28px}
+.ok-t{color:#7fe0c3}.bad-t{color:#ff9d9a}
+.quiz-note{color:#b9d4c9}
+
+/* ============ TOAST ============ */
+#toastWrap{position:fixed;bottom:26px;right:50%;transform:translateX(50%);z-index:800;display:flex;flex-direction:column;gap:10px;align-items:center;pointer-events:none}
+.toast{background:var(--deep);color:#fff;border-radius:14px;padding:13px 26px;font-weight:700;box-shadow:0 18px 40px -14px rgba(0,0,0,.5);display:flex;align-items:center;gap:10px;animation:toastIn .4s cubic-bezier(.2,1.2,.4,1) both;border-right:4px solid var(--gold2);max-width:90vw}
+.toast.error{border-right-color:#d64541}
+@keyframes toastIn{from{opacity:0;transform:translateY(20px) scale(.9)}to{opacity:1;transform:none}}
+.toast.out{animation:toastOut .4s both}
+@keyframes toastOut{to{opacity:0;transform:translateY(14px)}}
+
+/* ============ BACK TO TOP / REVEAL ============ */
+#toTop{position:fixed;bottom:24px;left:24px;z-index:90;width:48px;height:48px;border-radius:14px;background:var(--deep);color:var(--gold2);display:flex;align-items:center;justify-content:center;box-shadow:var(--sh);opacity:0;visibility:hidden;transition:.3s}
+#toTop.show{opacity:1;visibility:visible}
+#toTop:hover{transform:translateY(-4px)}
+#toTop svg{width:20px;height:20px}
+.reveal{opacity:0;transform:translateY(34px);transition:.8s cubic-bezier(.2,.8,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:1024px){
+  .team-grid{grid-template-columns:repeat(3,1fr)}
+  .games-grid{grid-template-columns:repeat(2,1fr)}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:860px){
+  .nav-links{display:none}
+  .burger{display:block}
+  .about-grid,.feel-grid,.contact-grid{grid-template-columns:1fr;gap:40px}
+  .settings-grid{grid-template-columns:1fr}
+  .school-card img{height:360px}
+  section{padding:70px 0}
+}
+@media(max-width:600px){
+  .team-grid{grid-template-columns:repeat(2,1fr)}
+  .games-grid{grid-template-columns:1fr}
+  .f-grid{grid-template-columns:1fr;gap:30px}
+  .feel-row{grid-template-columns:1fr}
+  .mem-grid{grid-template-columns:repeat(3,1fr)}
+  .tip-card{flex-direction:column;text-align:center;padding:24px}
+  .modal{padding:28px 22px}
+  .hero-chips{gap:10px}
+  .hchip{padding:10px 16px}
+  .member-actions .btn{padding:8px 14px;font-size:.82rem}
+}
+@media(max-width:420px){
+  .team-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="pre-in">
+    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+      <circle cx="24" cy="24" r="21"/>
+      <path d="M24 37V23M24 23c0-6-4-9.5-10-9.5 0 6 4 9.5 10 9.5zm0 0c0-7 5-11 11-11 0 7-5 11-11 11z"/>
+    </svg>
+    <b>نماء</b>
+    <span>مدرسة رحابا الثانوية الشاملة للبنين</span>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header id="siteHeader">
+  <div class="container head-in">
+    <a class="brand" href="#home">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="24" cy="24" r="21"/><path d="M24 37V23M24 23c0-6-4-9.5-10-9.5 0 6 4 9.5 10 9.5zm0 0c0-7 5-11 11-11 0 7-5 11-11 11z"/></svg>
+      <span><b>نماء</b><small>مدرسة رحابا الثانوية الشاملة للبنين</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#home">الرئيسية</a>
+      <a href="#about">عن نماء</a>
+      <a href="#wheel">عجلة المشاعر</a>
+      <a href="#games">الألعاب</a>
+      <a href="#team">فريق نماء</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+    <div class="head-actions">
+      <button class="btn btn-gold sm" id="navAuth">دخول الأعضاء</button>
+      <button class="burger" id="burger" aria-label="القائمة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home">الرئيسية</a>
+  <a href="#about">عن نماء</a>
+  <a href="#wheel">عجلة المشاعر</a>
+  <a href="#games">الألعاب</a>
+  <a href="#team">فريق نماء</a>
+  <a href="#contact">تواصل</a>
+  <button class="btn btn-gold" id="mobileAuth">دخول الأعضاء</button>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content container">
+    <span class="hero-badge"><i></i> برنامج التعلم الاجتماعي الانفعالي — نموّ شامل لطلبتنا</span>
+    <h1>فريق نماء</h1>
+    <div class="hero-sub">مدرسة رحابا الثانوية الشاملة للبنين</div>
+    <p class="hero-desc">نحو جيلٍ واعٍ بمشاعره، متزنٍ في سلوكه، قادرٍ على فهم ذاته والتواصل مع مجتمعه بثقة وتعاطف.</p>
+    <div class="cta-row">
+      <a href="#wheel" class="btn btn-gold big">عجلة المشاعر</a>
+      <a href="#games" class="btn btn-ghost big">ألعاب نماء</a>
+    </div>
+    <div class="hero-chips">
+      <div class="hchip">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 19c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.3c2.9.3 5.2 1.9 6 4.7"/></svg></span>
+        <span><b id="heroVisits">0</b><span>زائر للموقع</span></span>
+      </div>
+      <div class="hchip">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7.5-4.6-9.5-9C1 8.5 3 5 6.5 5c2 0 3.7 1.2 5.5 3.4C13.8 6.2 15.5 5 17.5 5 21 5 23 8.5 21.5 12c-2 4.4-9.5 9-9.5 9z"/></svg></span>
+        <span><b>7</b><span>معلمين في الفريق</span></span>
+      </div>
+      <div class="hchip">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.5 5.4 5.9.7-4.4 4 1.2 5.8L12 16l-5.2 2.9L8 13.1 3.6 9.1l5.9-.7z"/></svg></span>
+        <span><b>5</b><span>ألعاب تفاعلية</span></span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-ind">اسحب للأسفل<i></i></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" dir="ltr">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</div>
+
+<!-- DAILY TIP -->
+<div class="tip-strip">
+  <div class="container">
+    <div class="tip-card reveal">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg></span>
+      <div><b>نصيحة اليوم من فريق نماء</b><p id="dailyTip"></p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker">عن البرنامج</span>
+      <h2>ما هو برنامج نماء؟</h2>
+      <p>دمج التعلم الاجتماعي الانفعالي لتعزيز النمو الشامل للطلبة</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <h2>نغرس في طلبتنا <em>مهارات الحياة</em> قبل الدروس</h2>
+        <p>«نماء» برنامج مدرسي رائد يهدف إلى دمج التعلم الاجتماعي الانفعالي (SEL) في البيئة المدرسية اليومية، لمساندة طلبة مدرسة رحابا الثانوية الشاملة للبنين على فهم مشاعرهم، وإدارة انفعالاتهم، وبناء علاقات إيجابية، واتخاذ قرارات مسؤولة.</p>
+        <p>من خلال عجلة المشاعر، والألعاب التفاعلية، والتواصل المباشر مع فريق المعلمين، يجد كل طالب مساحة آمنة للتعبير عن نفسه وطلب التوجيه في أي وقت.</p>
+        <div class="pillars">
+          <div class="pillar"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg></span><div><b>الوعي الذاتي</b><span>التعرف على المشاعر ونقاط القوة</span></div></div>
+          <div class="pillar"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg></span><div><b>الإدارة الذاتية</b><span>ضبط الانفعالات وإدارة التوتر</span></div></div>
+          <div class="pillar"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2.5 19c.7-2.8 3-4.5 5.5-4.5s4.8 1.7 5.5 4.5M13 15c2.6.3 4.9 1.7 5.6 4"/></svg></span><div><b>الوعي الاجتماعي</b><span>التعاطف وفهم وجهات نظر الآخرين</span></div></div>
+          <div class="pillar"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 12h8M8 8h5M8 16h3"/><path d="M21 12a9 9 0 1 1-4.5-7.8L21 3l-.8 4.5c.5 1.4.8 2.9.8 4.5z"/></svg></span><div><b>مهارات العلاقات</b><span>تواصل فعّال وحل الخلافات بإيجابية</span></div></div>
+          <div class="pillar"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4.5"/><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6z"/></svg></span><div><b>القرار المسؤول</b><span>خيارات آمنة تراعي الذات والمجتمع</span></div></div>
+          <div class="pillar"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21V11M12 11c0-4.5-3-7-7.5-7C4.5 8.5 7.5 11 12 11zm0 0c0-5 3.5-8 8-8 0 5-3.5 8-8 8z"/></svg></span><div><b>النمو الشامل</b><span>توازن أكاديمي وانفعالي واجتماعي</span></div></div>
+        </div>
+      </div>
+      <div class="school-card reveal">
+        <div class="frame">
+          <img src="https://www.designarena.ai/u/444e7b64-982e-47a0-8fe2-60abde589a1f" alt="مدرسة رحابا الثانوية الشاملة للبنين">
+          <div class="cap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6M9 11h.01M15 11h.01"/></svg>
+            <div><b>مدرستنا</b><span>رحابا الثانوية الشاملة للبنين — بين كروم الزيتون</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip" id="statsStrip">
+  <div class="container stats-grid">
+    <div class="stat reveal"><b id="statVisits" data-target="0">0</b><span>زيارة للموقع</span></div>
+    <div class="stat reveal"><b id="statFeelings" data-target="0">0</b><span>شعور موثق عبر العجلة</span></div>
+    <div class="stat reveal"><b id="statGames" data-target="0">0</b><span>جلسة لعب تفاعلية</span></div>
+    <div class="stat reveal"><b id="statMsgs" data-target="0">0</b><span>رسالة من الطلاب</span></div>
+  </div>
+</div>
+
+<!-- FEELINGS WHEEL -->
+<section class="wheel-sec on-dark" id="wheel">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker">عبّر عن نفسك</span>
+      <h2>عجلة المشاعر</h2>
+      <p>أدخل بياناتك، ثم انقر على الشعور الأقرب لقلبك اليوم، وسيقدم لك فريق نماء نصائح مخصصة لحالتك.</p>
+    </div>
+    <div class="feel-grid">
+      <div class="wheel-wrap reveal">
+        <svg id="wheelSvg" viewBox="0 0 440 440"></svg>
+        <div class="wheel-center"><b id="wheelCenterName">اختر شعورك</b><span>انقر على العجلة</span></div>
+      </div>
+      <div class="reveal">
+        <div class="feel-form">
+          <h3>كيف تشعر اليوم؟</h3>
+          <p>مشاركتك تصل موثقة إلى فريق نماء لمتابعتك ومساندتك.</p>
+          <div class="field"><label>الاسم الكامل</label><input id="feelName" placeholder="اكتب اسمك الثلاثي"></div>
+          <div class="feel-row">
+            <div class="field"><label>الصف</label><select id="feelGrade" class="grade-select"></select></div>
+            <div class="field"><label>الشعبة</label><select id="feelSection" class="section-select"></select></div>
+          </div>
+          <button class="btn btn-gold big full" id="feelBtn">احصل على نصائح فريق نماء</button>
+        </div>
+        <div class="advice-card" id="adviceCard"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GAMES -->
+<section id="games">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker">نتعلم باللعب</span>
+      <h2>ألعاب التعلم الانفعالي الاجتماعي</h2>
+      <p>أدخل اسمك وصفك وشعورك، وسيختار النظام اللعبة الأنسب لحالتك، ثم وثّق شعورك بعد النشاط ليصل إلى فريق نماء.</p>
+    </div>
+    <div class="games-grid" id="gamesGrid"></div>
+    <div class="journey-cta reveal">
+      <button class="btn btn-gold big" id="playJourney">ابدأ رحلة اللعب الذكية</button>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team-sec" id="team">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker">فريقنا</span>
+      <h2>أعضاء فريق نماء</h2>
+      <p>نخبة من معلمي مدرسة رحابا، لكل عضو صفحته الخاصة وبريده لاستقبال رسائل الطلاب والرد عليها.</p>
+    </div>
+    <div class="team-grid" id="teamGrid"></div>
+  </div>
+</section>
+
+<!-- THANKS -->
+<section class="thanks-sec" id="thanks">
+  <div class="container">
+    <div class="thanks-box reveal">
+      <svg class="laurel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 3v4M8 6l2 2M16 6l-2 2M5 11l3 1M19 11l-3 1M4 16l3-1M20 16l-3-1M7 20l2-2M17 20l-2-2M12 21v-4"/></svg>
+      <h2>شكر وتقدير</h2>
+      <p class="quote">«إلى أكاديمية الملكة رانيا العبدالله لتدريب المعلمين، التي غرسَت فينا شغف التعلم الاجتماعي الانفعالي، وزوّدتنا بالأدوات لنكون لمعلمينا وطلبتنا سندًا ونورًا.»</p>
+      <p>يتقدم فريق نماء في مدرسة رحابا الثانوية الشاملة للبنين بخالص الشكر والعرفان إلى أكاديمية الملكة رانيا العبدالله على جهودها المباركة في تدريب المعلمين وتأهيلهم لتطبيق مثل هذه البرامج النوعية، التي كان لها الأثر العظيم في إطلاق برنامج نماء وتعزيز النمو الشامل لطلبتنا الأعزاء.</p>
+      <span class="sig">فريق نماء — مدرسة رحابا الثانوية الشاملة للبنين</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker">نسمعك دائمًا</span>
+      <h2>تواصل مع فريق نماء</h2>
+      <p>أرسل مشكلتك أو ملاحظتك لأي عضو من الفريق بسرية تامة، وتتبّع الرد برمز المتابعة الخاص بك.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg></span>
+        <h3>أرسل رسالة لفريقنا</h3>
+        <p>هل تواجه مشكلة؟ لديك ملاحظة أو اقتراح؟ اختر العضو المناسب واكتب رسالتك، وسيرد عليك عبر الموقع أو الواتساب.</p>
+        <button class="btn btn-teal" id="openMsgBtn">إرسال رسالة جديدة</button>
+      </div>
+      <div class="contact-card reveal">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>
+        <h3>تتبّع الرد على رسالتك</h3>
+        <p>أدخل رمز المتابعة الذي حصلت عليه عند إرسال رسالتك لعرض ردود فريق نماء عليها.</p>
+        <div class="track-row">
+          <input id="trackInput" placeholder="NM-XXXXX" dir="ltr" style="text-transform:uppercase">
+          <button class="btn btn-gold" id="trackBtn">بحث</button>
+        </div>
+        <div id="trackResult"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="f-grid">
+      <div>
+        <div class="f-brand">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="24" cy="24" r="21"/><path d="M24 37V23M24 23c0-6-4-9.5-10-9.5 0 6 4 9.5 10 9.5zm0 0c0-7 5-11 11-11 0 7-5 11-11 11z"/></svg>
+          <span><b>فريق نماء</b><small>مدرسة رحابا الثانوية الشاملة للبنين</small></span>
+        </div>
+        <p>برنامج دمج التعلم الاجتماعي الانفعالي لتعزيز النمو الشامل للطلبة — بيئة آمنة للتعبير، والتوجيه، والنمو.</p>
+        <div class="f-visits">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 19c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.3c2.9.3 5.2 1.9 6 4.7"/></svg>
+          <span>عدد الزوار: <b id="footVisits">0</b></span>
+        </div>
+      </div>
+      <div>
+        <h4>روابط سريعة</h4>
+        <div class="f-links">
+          <a href="#about">عن برنامج نماء</a>
+          <a href="#wheel">عجلة المشاعر</a>
+          <a href="#games">ألعاب التعلم الانفعالي</a>
+          <a href="#team">أعضاء الفريق</a>
+          <a href="#thanks">شكر وتقدير</a>
+        </div>
+      </div>
+      <div class="f-contact">
+        <h4>إشراف وتواصل</h4>
+        <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1-3.6 4-5.5 7.5-5.5s6.5 1.9 7.5 5.5"/></svg> المشرف العام: الأستاذ علي عماوي</p>
+        <p><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> واتساب: <a href="https://wa.me/962781063127" target="_blank" dir="ltr">00962781063127</a></p>
+        <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg> رحابا — المملكة الأردنية الهاشمية</p>
+      </div>
+    </div>
+    <div class="f-bottom">
+      جميع الحقوق محفوظة © <span id="yearNow"></span> — مدرسة رحابا الثانوية الشاملة للبنين | تصميم وتطوير: <b>الأستاذ علي عماوي</b>
+    </div>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button id="toTop" aria-label="العودة للأعلى"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<!-- AUTH MODAL -->
+<div class="modal-backdrop" id="authModal">
+  <div class="modal">
+    <button class="modal-x" data-close="#authModal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h3 class="m-title">بوابة أعضاء فريق نماء</h3>
+    <p class="m-sub">كل عضو ينشئ اسم المستخدم وكلمة المرور الخاصين به عند أول دخول.</p>
+    <div class="field"><label>اختر عضو الفريق</label><select id="authMember"></select></div>
+    <div id="authBody"></div>
+  </div>
+</div>
+
+<!-- MESSAGE MODAL -->
+<div class="modal-backdrop" id="msgModal">
+  <div class="modal">
+    <button class="modal-x" data-close="#msgModal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div id="msgFormWrap">
+      <h3 class="m-title">مراسلة فريق نماء</h3>
+      <p class="m-sub">رسالتك تصل بسرية إلى العضو الذي تختاره، ويمكنك ترك رقم واتساب ليصلك الرد عليه.</p>
+      <div class="field"><label>إلى من تريد الإرسال؟</label><select id="msgMember"></select></div>
+      <div class="field"><label>اسمك الكامل</label><input id="msgName" placeholder="اسم الطالب"></div>
+      <div class="feel-row">
+        <div class="field"><label>الصف</label><select id="msgGrade" class="grade-select"></select></div>
+        <div class="field"><label>الشعبة</label><select id="msgSection" class="section-select"></select></div>
+      </div>
+      <div class="field"><label>رقم واتساب (اختياري — ليصلك الرد عليه)</label><input id="msgPhone" dir="ltr" inputmode="tel" placeholder="07XXXXXXXX"></div>
+      <div class="field"><label>رسالتك (مشكلة، ملاحظة، اقتراح...)</label><textarea id="msgText" rows="4" placeholder="اكتب ما في خاطرك بحرية وسرية تامة..."></textarea></div>
+      <button class="btn btn-gold big full" id="msgSend">إرسال الرسالة</button>
+      <div id="msgWaAlt" style="margin-top:14px;text-align:center"></div>
+    </div>
+    <div id="msgDoneWrap" class="msg-done" hidden>
+      <div class="done-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg></div>
+      <h3 class="m-title">وصلت رسالتك!</h3>
+      <p class="m-sub">احتفظ برمز المتابعة التالي لعرض رد العضو عليك من قسم «تتبع ردك» في الصفحة الرئيسية:</p>
+      <div class="code-big" id="msgCode"></div>
+      <button class="btn btn-teal" id="copyCode">نسخ الرمز</button>
+      <button class="btn btn-ghost dark" id="msgAgain" style="margin-right:8px">رسالة أخرى</button>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="dash" id="dash">
+  <div class="dash-top">
+    <div class="dash-user">
+      <div class="avatar" id="dashAvatar"></div>
+      <div><b id="dashName"></b><span id="dashRole"></span></div>
+    </div>
+    <div class="dash-actions">
+      <button class="btn btn-ghost sm" id="dashLogout">تسجيل الخروج</button>
+      <button class="btn btn-gold sm" id="dashClose">العودة للموقع</button>
+    </div>
+  </div>
+  <div class="dash-tabs" id="dashTabs"></div>
+  <div class="dash-body" id="dashBody"></div>
+</div>
+
+<!-- GAME OVERLAY -->
+<div class="game-overlay" id="gameOverlay">
+  <div class="game-top">
+    <h3 id="gameTitle">ألعاب نماء</h3>
+    <span class="game-player-chip" id="gamePlayerChip" hidden></span>
+    <button class="game-close" id="gameClose" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="game-body" id="gameBody"></div>
+</div>
+
+<div id="toastWrap"></div>
+
+<script>
+/* ================================================================
+   فريق نماء — مدرسة رحابا الثانوية الشاملة للبنين
+   ================================================================ */
+const $  = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const store = {
+  get(k,d){ try{ const v = JSON.parse(localStorage.getItem(k)); return v===null||v===undefined?d:v; }catch(e){ return d; } },
+  set(k,v){ localStorage.setItem(k, JSON.stringify(v)); }
+};
+const esc = s => String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const uid = p => p+'-'+Math.random().toString(36).slice(2,7).toUpperCase();
+const fmtTime = t => { try{ return new Date(t).toLocaleString('ar-JO',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}); }catch(e){ return ''; } };
+const arNum = n => Number(n||0).toLocaleString('ar-EG');
+
+let scrollLocks = 0;
+function lockScroll(){ scrollLocks++; document.body.style.overflow='hidden'; }
+function unlockScroll(){ scrollLocks=Math.max(0,scrollLocks-1); if(!scrollLocks) document.body.style.overflow=''; }
+
+function toast(msg,type){
+  const t=document.createElement('div');
+  t.className='toast'+(type==='error'?' error':'');
+  t.textContent=msg;
+  $('#toastWrap').appendChild(t);
+  setTimeout(()=>{ t.classList.add('out'); setTimeout(()=>t.remove(),420); }, 3400);
+}
+
+/* ================= DATA ================= */
+const GRADES = ['التاسع','العاشر','الأول ثانوي','الثاني ثانوي'];
+const SECTIONS = ['أ','ب','ج','د'];
+
+const MEMBERS = [
+  {id:'principal',  honor:'الأستاذ',  name:'أحمد أبو شريعة', role:'مدير المدرسة',                    initials:'أ ش', grad:'linear-gradient(135deg,#0e3d32,#1a8a70)'},
+  {id:'counselor',  honor:'الأستاذ',  name:'أحمد بني سالم',  role:'المرشد التربوي',                  initials:'أ س', grad:'linear-gradient(135deg,#7a5c10,#c9a227)'},
+  {id:'coordinator',honor:'الدكتور',  name:'غسان مساعدة',    role:'منسق برنامج نماء',                initials:'غ م', grad:'linear-gradient(135deg,#3d5a99,#5b7db1)'},
+  {id:'designer',   honor:'الأستاذ',  name:'علي عماوي',      role:'مصمم الموقع والمشرف العام',       initials:'ع ع', grad:'linear-gradient(135deg,#8a2f2b,#d64541)', admin:true, wa:'00962781063127'},
+  {id:'math',       honor:'الأستاذ',  name:'فارس عماوي',     role:'أستاذ الرياضيات',                 initials:'ف ع', grad:'linear-gradient(135deg,#4a3b78,#8e6bc8)'},
+  {id:'arabic',     honor:'الأستاذ',  name:'قاسم بديوي',     role:'أستاذ اللغة العربية',             initials:'ق ب', grad:'linear-gradient(135deg,#0f6b57,#2fa38a)'},
+  {id:'history',    honor:'الأستاذ',  name:'علاء فياض',      role:'أستاذ التاريخ',                   initials:'ع ف', grad:'linear-gradient(135deg,#6b4a2a,#b3814a)'}
+];
+const findMember = id => MEMBERS.find(m=>m.id===id);
+const getAccounts = () => store.get('namaa_accounts',{});
+const getMessages = () => store.get('namaa_messages',[]);
+
+const EMOTIONS = [
+  {id:'happy',  name:'سعيد',  color:'#F2B234', game:'memory',
+   intro:'جميل أن تبدأ يومك بالسعادة، فهي طاقة تُهدى وتنتشر.',
+   tips:['شارك فرحتك مع زميل أو معلم، فالسعادة تتضاعف عند مشاركتها.','اشكر في قلبك من كان سببًا في هذه اللحظة الجميلة.','وثّق شعورك بجملة في دفترك لتعود إليها في الأيام الصعبة.','استثمر طاقتك الإيجابية في إنجاز مهمة مؤجلة.']},
+  {id:'excited',name:'متحمس', color:'#EE7A1E', game:'quiz',
+   intro:'الحماس وقود رائع للإنجاز إذا وجّهته بوعٍ.',
+   tips:['حدّد هدفًا واحدًا واضحًا توجّه إليه هذه الطاقة.','خذ نفسًا عميقًا قبل أي قرار سريع.','أشرك زملاءك في حماسك دون أن تفرضه عليهم.','دوّن أفكارك الآن؛ فالحماس يولّد الإبداع.']},
+  {id:'calm',   name:'هادئ',  color:'#2FA38A', game:'memory',
+   intro:'الهدوء قوة داخلية ومساحة خصبة للتركيز.',
+   tips:['استثمر هدوءك في قراءة أو مراجعة دروسك.','كن سندًا لزميل يمرّ بيوم متوتر.','مارس الامتنان: اذكر ثلاث نِعم من حولك.','حافظ على توازنك بنوم كافٍ وغذاء صحي.']},
+  {id:'proud',  name:'فخور',  color:'#8E6BC8', game:'quiz',
+   intro:'فخرك بنفسك مستحق، وهو ثمرة جهدك وتعبك.',
+   tips:['تواضعك يجعل فخرك أجمل؛ شارك نجاحك بلباقة.','اشكر من دعمك للوصول إلى هذه اللحظة.','حدّد هدفك القادم وواصل التقدّم.','ساعد زميلًا ليحقق نجاحًا مشابهًا لنجاحك.']},
+  {id:'anxious',name:'قلق',   color:'#5B7DB1', game:'breathing',
+   intro:'القلق شعور طبيعي يزورنا جميعًا، ويمكن تهدئته خطوة بخطوة.',
+   tips:['جرّب تنفس 4-2-6: شهيق 4 ثوانٍ، احبس 2، زفير 6.','قسّم ما يقلقك إلى خطوات صغيرة وابدأ بأولها.','تحدث مع المرشد التربوي؛ الكلام يخفف الحمل.','تذكّر موقفًا تجاوزت فيه قلقًا مشابهًا من قبل.']},
+  {id:'sad',    name:'حزين',  color:'#3D5A99', game:'gratitude',
+   intro:'حزنك مفهوم، ونحن في فريق نماء بجانبك دائمًا.',
+   tips:['اسمح لنفسك أن تشعر؛ فالمشاعر رسائل وليست ضعفًا.','تحدث مع شخص تثق به عما في قلبك.','اكتب مشاعرك على ورقة، فالكتابة تريح النفس.','افعل شيئًا صغيرًا تحبه: مشي، رسم، قراءة.','تذكّر أن المشاعر سحابة تمرّ، وغدًا أجمل بإذن الله.']},
+  {id:'angry',  name:'غاضب',  color:'#D64541', game:'bubbles',
+   intro:'الغضب إشارة تخبرك أن شيئًا ما يهمّك، لا قرارًا يجب تنفيذه.',
+   tips:['توقّف وعُدّ من واحد إلى عشرة قبل أي ردة فعل.','ابتعد عن الموقف دقائق لتصفو ذهنك.','عبّر بكلمات هادئة: «أشعر بغضب لأن...» بدل الصراخ.','فرّغ طاقتك بحركة: مشي سريع أو رياضة خفيفة.']},
+  {id:'scared', name:'خائف',  color:'#7A6A86', game:'breathing',
+   intro:'الشجاعة ليست غياب الخوف، بل المضي رغمه بخطوات صغيرة.',
+   tips:['سمِّ خوفك بصراحة؛ فتسميته تُصغّره.','تحدث مع مرشدك التربوي أو معلم تثق به.','واجه مخاوفك بخطوة صغيرة واحدة اليوم.','تذكّر أن مدرستك بيئة آمنة وفريق نماء معك.']}
+];
+
+const TIPS = [
+  'ابدأ يومك بابتسامة؛ فهي أول خطوات التواصل الإيجابي.',
+  'عندما تشتد بك المواقف، تنفّس بعمق ثلاث مرات قبل أن تتكلم.',
+  'كلماتك لها أثر؛ اختر منها ما يبني لا ما يهدم.',
+  'اسأل زميلك اليوم: كيف تشعر؟ واستمع بقلبك.',
+  'الخطأ ليس فشلًا؛ إنه خطوة في طريق التعلم.',
+  'خصّص دقيقة قبل النوم لتتذكر ثلاث نِعم مررت بها اليوم.',
+  'لا تقارن نفسك بالآخرين؛ قارن نفسك بمن كنت عليه أمس.',
+  'طلب المساعدة شجاعة، وفريق نماء دائمًا بجانبك.',
+  'عقلك كالعضلة؛ كلما درّبته على الهدوء قوي.',
+  'اعتذارك عند الخطأ قوة شخصية لا ضعف.'
+];
+
+const QUIZ = [
+  {q:'أخذ زميلك قلمك دون أن يستأذن منك. ما الشعور الأرجح؟', opts:['غضب','فرح','فخر','هدوء'], a:0},
+  {q:'لديك امتحان مهم غدًا ولم تستعد له جيدًا. ماذا تشعر غالبًا؟', opts:['سعادة','قلق','ملل','لامبالاة'], a:1},
+  {q:'فاز فريق مدرستك بالبطولة وأنت من المشاركين. شعورك؟', opts:['خوف','حزن','فخر','غيرة'], a:2},
+  {q:'انتقل صديقك المقرّب إلى مدرسة بعيدة. تشعر بـ...', opts:['حزن','حماس','ارتياح','دهشة'], a:0},
+  {q:'ستتحدث أمام طابور المدرسة لأول مرة. غالبًا تشعر بـ...', opts:['ملل','توتر','جوع','نعاس'], a:1}
+];
+
+const ICONS = {
+  breath:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="24" cy="24" r="6"/><circle cx="24" cy="24" r="13" opacity=".6"/><circle cx="24" cy="24" r="20" opacity=".3"/></svg>',
+  bubbles:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="18" cy="28" r="9"/><circle cx="33" cy="18" r="6"/><circle cx="34" cy="34" r="4"/></svg>',
+  memory:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="7" y="7" width="15" height="15" rx="3"/><rect x="26" y="7" width="15" height="15" rx="3"/><rect x="7" y="26" width="15" height="15" rx="3"/><rect x="26" y="26" width="15" height="15" rx="3" fill="currentColor" opacity=".3"/></svg>',
+  gratitude:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M24 42V24"/><path d="M24 24c0-7-5-11-12-11 0 7 5 11 12 11z"/><path d="M24 24c0-7 5-11 12-11 0 7-5 11-12 11z"/></svg>',
+  quiz:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="24" cy="24" r="18"/><path d="M19 19a5 5 0 1 1 7 4.6c-1.6.8-2 1.7-2 3.4"/><circle cx="24" cy="33" r="1.4" fill="currentColor"/></svg>',
+  star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>',
+  crown:'<svg class="crown" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9l4 3.5L12 6l5 6.5L21 9v9H3z"/></svg>',
+  wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>',
+  dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></svg>'
+};
+
+/* ================= VISITOR LOG & COUNTERS ================= */
+function logActivity(type, detail){
+  const v = store.get('namaa_visitors',{count:317, log:[]});
+  if(type==='زيارة') v.count++;
+  v.log.unshift({time:Date.now(), type, detail:detail||''});
+  if(v.log.length>800) v.log.length=800;
+  store.set('namaa_visitors', v);
+  refreshCounts();
+}
+function refreshCounts(){
+  const v = store.get('namaa_visitors',{count:317}).count;
+  const f = store.get('namaa_feelings',[]).length;
+  const g = store.get('namaa_games',[]).length;
+  const m = getMessages().length;
+  [['#heroVisits',v],['#statVisits',v],['#statFeelings',f],['#statGames',g],['#statMsgs',m],['#footVisits',v]].forEach(([sel,val])=>{
+    const el=$(sel); if(!el) return;
+    el.dataset.target=val;
+    if(el.dataset.done==='1') el.textContent=arNum(val);
+  });
+}
+function countUp(el){
+  const target=+el.dataset.target||0, dur=1400, t0=performance.now();
+  function step(t){
+    const p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,3);
+    el.textContent=arNum(Math.round(target*e));
+    if(p<1) requestAnimationFrame(step); else el.dataset.done='1';
+  }
+  requestAnimationFrame(step);
+}
+
+/* ================= INIT ================= */
+document.addEventListener('DOMContentLoaded', ()=>{
+  // preloader
+  window.addEventListener('load', ()=> setTimeout(()=> $('#preloader').classList.add('hide'), 700));
+  setTimeout(()=> $('#preloader').classList.add('hide'), 3500);
+
+  // visit log (once per session)
+  if(!sessionStorage.getItem('namaa_visited')){
+    sessionStorage.setItem('namaa_visited','1');
+    logActivity('زيارة','زيارة الصفحة الرئيسية');
+  }
+  refreshCounts();
+  setTimeout(()=>{ const h=$('#heroVisits'); if(h) countUp(h); }, 1300);
+
+  // stats count-up on view
+  const statObs=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){ $$('#statsStrip [data-target]').forEach(countUp); statObs.disconnect(); }
+  }),{threshold:.3});
+  statObs.observe($('#statsStrip'));
+
+  // header
+  const header=$('#siteHeader');
+  window.addEventListener('scroll',()=>{
+    header.classList.toggle('scrolled', scrollY>40);
+    $('#toTop').classList.toggle('show', scrollY>600);
+  },{passive:true});
+  $('#toTop').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+
+  // mobile menu
+  const mm=$('#mobileMenu');
+  $('#burger').onclick=()=>{ mm.classList.add('open'); lockScroll(); };
+  mm.querySelectorAll('a').forEach(a=>a.onclick=()=>{ mm.classList.remove('open'); unlockScroll(); });
+
+  // marquee
+  const words=['الوعي الذاتي','الإدارة الذاتية','التعاطف','مهارات العلاقات','القرار المسؤول','الامتنان','ضبط الانفعالات','التواصل الإيجابي'];
+  const seq=words.map(w=>w+' <em>◆</em>').join(' ');
+  $('#marqueeTrack').innerHTML='<span>'+seq+'</span><span>'+seq+'</span>';
+
+  // daily tip
+  const day=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5);
+  $('#dailyTip').textContent=TIPS[day%TIPS.length];
+
+  // selects
+  fillSelects(document);
+
+  // build sections
+  buildWheel(); buildGames(); buildTeam(); observeReveals();
+  $('#yearNow').textContent=new Date().getFullYear();
+
+  // auth buttons
+  $('#navAuth').onclick=()=>{ session? openDashboard(session.memberId) : openAuth(); };
+  $('#mobileAuth').onclick=()=>{ mm.classList.remove('open'); unlockScroll(); session? openDashboard(session.memberId) : openAuth(); };
+  updateNavAuth();
+
+  // feelings submit
+  $('#feelBtn').onclick=submitFeeling;
+
+  // journey
+  $('#playJourney').onclick=()=>openGameFlow();
+
+  // messaging
+  $('#openMsgBtn').onclick=()=>openMsgModal();
+  $('#msgSend').onclick=sendMessage;
+  $('#msgAgain').onclick=()=>{ $('#msgDoneWrap').hidden=true; $('#msgFormWrap').hidden=false; };
+  $('#copyCode').onclick=()=>{
+    const code=$('#msgCode').textContent.trim();
+    if(navigator.clipboard) navigator.clipboard.writeText(code).then(()=>toast('تم نسخ الرمز','success'));
+    else toast('الرمز: '+code);
+  };
+  $('#msgMember').addEventListener('change', updateMsgWaAlt);
+
+  // track
+  $('#trackBtn').onclick=renderTrack;
+  $('#trackInput').addEventListener('keydown',e=>{ if(e.key==='Enter') renderTrack(); });
+
+  // modal close
+  $$('.modal-backdrop').forEach(b=>b.addEventListener('click',e=>{ if(e.target===b) closeModal('#'+b.id); }));
+  $$('[data-close]').forEach(x=>x.onclick=()=>closeModal(x.dataset.close));
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){ $$('.modal-backdrop.open').forEach(b=>closeModal('#'+b.id)); }
+  });
+
+  // dashboard
+  $('#dashClose').onclick=closeDashboard;
+  $('#dashLogout').onclick=()=>{ session=null; store.set('namaa_session',null); closeDashboard(); updateNavAuth(); toast('تم تسجيل الخروج'); };
+
+  // game overlay
+  $('#gameClose').onclick=closeGame;
+});
+
+function fillSelects(root){
+  root.querySelectorAll('.grade-select').forEach(s=> s.innerHTML='<option value="" disabled selected>اختر الصف</option>'+GRADES.map(g=>'<option>'+g+'</option>').join(''));
+  root.querySelectorAll('.section-select').forEach(s=> s.innerHTML='<option value="" disabled selected>الشعبة</option>'+SECTIONS.map(g=>'<option>'+g+'</option>').join(''));
+}
+const revObs=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); revObs.unobserve(e.target);} }),{threshold:.1});
+function observeReveals(){ $$('.reveal:not(.in)').forEach(el=>revObs.observe(el)); }
+function closeModal(sel){ const m=$(sel); if(m&&m.classList.contains('open')){ m.classList.remove('open'); unlockScroll(); } }
+function openModal(sel){ $(sel).classList.add('open'); lockScroll(); }
+
+/* ================= WHEEL ================= */
+let selectedEmotion=null;
+function buildWheel(){
+  const svg=$('#wheelSvg'), NS='http://www.w3.org/2000/svg', CX=220,CY=220,R1=205,R2=80;
+  EMOTIONS.forEach((em,i)=>{
+    const a1=(i*45-90)*Math.PI/180, a2=((i+1)*45-90)*Math.PI/180;
+    const p=(r,a)=>[CX+r*Math.cos(a), CY+r*Math.sin(a)];
+    const [x1,y1]=p(R1,a1),[x2,y2]=p(R1,a2),[x3,y3]=p(R2,a2),[x4,y4]=p(R2,a1);
+    const path=document.createElementNS(NS,'path');
+    path.setAttribute('d','M'+x1+' '+y1+' A'+R1+' '+R1+' 0 0 1 '+x2+' '+y2+' L'+x3+' '+y3+' A'+R2+' '+R2+' 0 0 0 '+x4+' '+y4+' Z');
+    path.setAttribute('fill',em.color);
+    path.setAttribute('class','wheel-seg');
+    path.addEventListener('click',()=>selectEmotion(em.id));
+    svg.appendChild(path);
+    const mid=(a1+a2)/2,[tx,ty]=p((R1+R2)/2,mid);
+    const t=document.createElementNS(NS,'text');
+    t.setAttribute('x',tx); t.setAttribute('y',ty); t.setAttribute('class','wheel-label');
+    let deg=mid*180/Math.PI; if(deg>90&&deg<270) deg+=180;
+    t.setAttribute('transform','rotate('+deg+' '+tx+' '+ty+')');
+    t.style.pointerEvents='none';
+    t.textContent=em.name;
+    svg.appendChild(t);
+  });
+}
+function selectEmotion(id){
+  selectedEmotion=id;
+  const em=EMOTIONS.find(e=>e.id===id);
+  $$('#wheelSvg .wheel-seg').forEach((s,i)=> s.classList.toggle('sel', EMOTIONS[i].id===id));
+  $('#wheelCenterName').textContent=em.name;
+  $('#wheelCenterName').nextElementSibling.textContent='شعورك اليوم';
+}
+function submitFeeling(){
+  const name=$('#feelName').value.trim(), grade=$('#feelGrade').value, section=$('#feelSection').value;
+  if(!name){ toast('اكتب اسمك من فضلك','error'); return; }
+  if(!grade||!section){ toast('اختر الصف والشعبة','error'); return; }
+  if(!selectedEmotion){ toast('انقر على شعورك في العجلة أولًا','error'); return; }
+  const em=EMOTIONS.find(e=>e.id===selectedEmotion);
+  const f=store.get('namaa_feelings',[]);
+  f.unshift({id:uid('F'), name, grade, section, emotion:em.name, time:Date.now()});
+  store.set('namaa_feelings',f);
+  logActivity('مشاعر', name+' ('+grade+'/'+section+') اختار شعور: '+em.name);
+  sessionStorage.setItem('namaa_player', JSON.stringify({name,grade,section}));
+  renderAdvice(em);
+  toast('تم توثيق شعورك — إليك نصائح فريق نماء','success');
+}
+function renderAdvice(em){
+  const card=$('#adviceCard');
+  card.innerHTML=
+    '<div class="advice-head"><span class="dot" style="background:'+em.color+'"></span><h3>أنت تشعر اليوم بـ«'+em.name+'»</h3></div>'+
+    '<p class="advice-intro">'+em.intro+'</p>'+
+    '<ul>'+em.tips.map(t=>'<li>'+t+'</li>').join('')+'</ul>'+
+    '<p class="advice-sign">— فريق نماء، مدرسة رحابا الثانوية الشاملة للبنين</p>'+
+    '<button class="btn btn-gold" id="adviceGame">جرّب لعبة مناسبة لهذا الشعور</button>';
+  card.classList.add('show');
+  setTimeout(()=>card.scrollIntoView({behavior:'smooth',block:'center'}),150);
+  $('#adviceGame').onclick=()=>openGameFlow(em.id);
+}
+
+/* ================= GAMES ================= */
+const GAMES = {
+  breathing:{name:'تنفّس بهدوء', desc:'تمرين تنفس موجّه بإيقاع بصري هادئ يعيد لك اتزانك خلال دقيقة واحدة.', tags:['قلق','خائف','غاضب'], icon:ICONS.breath, start:startBreathing},
+  bubbles:{name:'فقاعات الهدوء', desc:'فرقِع فقاعات المشاعر السلبية وفرّغ شحنات الغضب والتوتر بطريقة ممتعة.', tags:['غاضب','قلق'], icon:ICONS.bubbles, start:startBubbles},
+  memory:{name:'ذاكرة المشاعر', desc:'لعبة مطابقة بطاقات المشاعر لتقوية التركيز والوعي الانفعالي.', tags:['سعيد','هادئ'], icon:ICONS.memory, start:startMemory},
+  gratitude:{name:'بستان الامتنان', desc:'ازرع ثلاث زهرات امتنان بكلماتك وشاهد بستانك يزهر أمامك.', tags:['حزين'], icon:ICONS.gratitude, start:startGratitude},
+  quiz:{name:'خبير المشاعر', desc:'اختبر قدرتك على قراءة المشاعر في مواقف من حياتك المدرسية اليومية.', tags:['متحمس','فخور'], icon:ICONS.quiz, start:startQuiz}
+};
+function buildGames(){
+  $('#gamesGrid').innerHTML=Object.entries(GAMES).map(([id,g])=>
+    '<div class="game-card reveal">'+
+      '<div class="g-icon">'+g.icon+'</div>'+
+      '<h3>'+g.name+'</h3><p>'+g.desc+'</p>'+
+      '<div class="g-tags"><span>مناسب عندما تشعر بـ:</span>'+g.tags.map(t=>'<span>'+t+'</span>').join('')+'</div>'+
+      '<button class="btn btn-teal" data-g="'+id+'">العب الآن</button>'+
+    '</div>').join('');
+  $$('#gamesGrid [data-g]').forEach(b=>b.onclick=()=>openGameFlow(null,b.dataset.g));
+}
+
+let flow={player:null,emotion:null,game:null,cleanup:null};
+function openGameFlow(emotionId, gameId){
+  flow.player=JSON.parse(sessionStorage.getItem('namaa_player')||'null');
+  flow.emotion=emotionId||null; flow.game=gameId||null; flow.cleanup=null;
+  $('#gameOverlay').classList.add('open'); lockScroll();
+  renderFlowInfo();
+}
+function closeGame(){
+  if(flow.cleanup){ try{flow.cleanup();}catch(e){} }
+  flow={player:flow.player,emotion:null,game:null,cleanup:null};
+  $('#gameOverlay').classList.remove('open'); unlockScroll();
+  $('#gamePlayerChip').hidden=true;
+}
+function chipHTML(e){ return '<button class="emotion-chip" data-id="'+e.id+'"><i style="background:'+e.color+'"></i>'+e.name+'</button>'; }
+function wireChips(container, preselect){
+  let val=preselect||null;
+  container.querySelectorAll('.emotion-chip').forEach(ch=>{
+    if(ch.dataset.id===val) ch.classList.add('on');
+    ch.onclick=()=>{ container.querySelectorAll('.emotion-chip').forEach(x=>x.classList.remove('on')); ch.classList.add('on'); val=ch.dataset.id; };
+  });
+  return ()=>val;
+}
+function renderFlowInfo(){
+  $('#gameTitle').textContent='قبل أن نبدأ';
+  $('#gamePlayerChip').hidden=true;
+  const p=flow.player;
+  $('#gameBody').innerHTML=
+   '<div class="flow">'+
+     '<h3>عرّفنا بنفسك</h3>'+
+     (p? '<div class="player-chip">'+esc(p.name)+' · '+esc(p.grade)+' — شعبة '+esc(p.section)+' <button class="linklike" id="pChange">تغيير البيانات</button></div>' : '')+
+     '<div id="pFields" '+(p?'hidden':'')+'>'+
+       '<div class="field"><label>الاسم الكامل</label><input id="flName" value="'+(p?esc(p.name):'')+'" placeholder="اسمك الثلاثي"></div>'+
+       '<div class="feel-row"><div class="field"><label>الصف</label><select id="flGrade" class="grade-select"></select></div>'+
+       '<div class="field"><label>الشعبة</label><select id="flSection" class="section-select"></select></div></div>'+
+     '</div>'+
+     '<h3>كيف تشعر الآن؟</h3>'+
+     '<div class="chips" id="flowChips" style="justify-content:center">'+EMOTIONS.map(chipHTML).join('')+'</div>'+
+     '<button class="btn btn-gold big" id="flowNext">متابعة</button>'+
+   '</div>';
+  fillSelects($('#gameBody'));
+  if(p){ $('#flGrade').value=p.grade; $('#flSection').value=p.section; $('#pChange').onclick=()=>{ $('#pFields').hidden=false; }; }
+  const getEmotion=wireChips($('#flowChips'), flow.emotion);
+  $('#flowNext').onclick=()=>{
+    let player=flow.player;
+    if(!player || !$('#pFields').hidden){
+      const name=$('#flName').value.trim(), grade=$('#flGrade').value, section=$('#flSection').value;
+      if(!name||!grade||!section){ toast('أكمل بياناتك من فضلك','error'); return; }
+      player={name,grade,section};
+      sessionStorage.setItem('namaa_player',JSON.stringify(player));
+    }
+    flow.player=player;
+    flow.emotion=getEmotion();
+    if(!flow.emotion){ toast('اختر شعورك الحالي','error'); return; }
+    if(flow.game) renderFlowPlay(flow.game); else renderFlowPick();
+  };
+}
+function renderFlowPick(){
+  const em=EMOTIONS.find(e=>e.id===flow.emotion);
+  const rec=em.game;
+  $('#gameTitle').textContent='اخترنا لك نشاطًا';
+  $('#gameBody').innerHTML=
+   '<div class="flow">'+
+     '<p class="flow-note">بناءً على شعورك بـ<b>«'+em.name+'»</b> يقترح عليك فريق نماء هذا النشاط:</p>'+
+     '<div class="rec-card"><div class="rec-icon">'+GAMES[rec].icon+'</div><h3>'+GAMES[rec].name+'</h3><p>'+GAMES[rec].desc+'</p>'+
+     '<button class="btn btn-gold big" id="playRec">ابدأ: '+GAMES[rec].name+'</button></div>'+
+     '<p class="flow-or">أو اختر نشاطًا آخر بنفسك:</p>'+
+     '<div class="mini-games">'+Object.entries(GAMES).filter(([k])=>k!==rec).map(([k,g])=>'<button class="mini-game" data-g="'+k+'">'+g.icon+'<span>'+g.name+'</span></button>').join('')+'</div>'+
+   '</div>';
+  $('#playRec').onclick=()=>renderFlowPlay(rec);
+  $$('#gameBody .mini-game').forEach(b=>b.onclick=()=>renderFlowPlay(b.dataset.g));
+}
+function renderFlowPlay(gameId){
+  flow.game=gameId;
+  const g=GAMES[gameId], em=EMOTIONS.find(e=>e.id===flow.emotion);
+  $('#gameTitle').textContent=g.name;
+  const chip=$('#gamePlayerChip');
+  chip.hidden=false; chip.textContent=flow.player.name+' · يشعر بـ'+em.name;
+  $('#gameBody').innerHTML='<div class="game-stage" id="gameStage"></div>';
+  if(flow.cleanup){ try{flow.cleanup();}catch(e){} flow.cleanup=null; }
+  flow.cleanup=g.start($('#gameStage'), result=>renderFlowReflect(result))||null;
+}
+function renderFlowReflect(result){
+  if(flow.cleanup){ try{flow.cleanup();}catch(e){} flow.cleanup=null; }
+  $('#gameTitle').textContent='وثّق شعورك بعد النشاط';
+  $('#gameBody').innerHTML=
+   '<div class="flow">'+
+     '<div class="result-chip">نتيجة النشاط: <b>'+esc((result&&result.score)||'مكتمل')+'</b></div>'+
+     '<h3>كيف تشعر الآن بعد النشاط؟</h3>'+
+     '<div class="chips" id="refChips" style="justify-content:center">'+EMOTIONS.map(chipHTML).join('')+'</div>'+
+     '<div class="field"><label>عبّر عن شعورك بكلماتك</label><textarea id="refText" rows="3" placeholder="مثال: أشعر بارتياح أكبر الآن لأن..."></textarea></div>'+
+     '<div class="field"><label>قيّم شعورك الآن (1 يحتاج دعمًا — 5 ممتاز)</label><div class="stars" id="refStars">'+[1,2,3,4,5].map(n=>'<button class="star" data-n="'+n+'">'+ICONS.star+'</button>').join('')+'</div></div>'+
+     '<button class="btn btn-gold big" id="refSave">توثيق النشاط</button>'+
+   '</div>';
+  const getAfter=wireChips($('#refChips'), flow.emotion);
+  let rating=0;
+  $$('#refStars .star').forEach(st=>st.onclick=()=>{ rating=+st.dataset.n; $$('#refStars .star').forEach(s=>s.classList.toggle('on',+s.dataset.n<=rating)); });
+  $('#refSave').onclick=()=>{
+    const after=getAfter();
+    if(!after){ toast('اختر شعورك بعد النشاط','error'); return; }
+    const note=$('#refText').value.trim();
+    if(!note){ toast('صف شعورك بكلماتك من فضلك','error'); return; }
+    if(!rating){ toast('قيّم شعورك بالنجوم','error'); return; }
+    const before=EMOTIONS.find(e=>e.id===flow.emotion).name;
+    const g=store.get('namaa_games',[]);
+    g.unshift({id:uid('G'), name:flow.player.name, grade:flow.player.grade, section:flow.player.section,
+      before, game:GAMES[flow.game].name, after:EMOTIONS.find(e=>e.id===after).name, rating, note, time:Date.now()});
+    store.set('namaa_games',g);
+    logActivity('لعبة', flow.player.name+' أكمل نشاط «'+GAMES[flow.game].name+'»');
+    renderFlowDone();
+  };
+}
+function renderFlowDone(){
+  $('#gameTitle').textContent='تم التوثيق بنجاح';
+  $('#gameBody').innerHTML=
+   '<div class="flow done-screen">'+
+     '<div class="done-check">'+ICONS.check+'</div>'+
+     '<h3>أحسنت يا بطل!</h3>'+
+     '<p>تم توثيق نشاطك وشعورك لدى فريق نماء، وسيطلع عليه المعلمون لمتابعتك. نفتخر بك دائمًا.</p>'+
+     '<div class="done-actions"><button class="btn btn-teal" id="againBtn">نشاط آخر</button><button class="btn btn-gold" id="doneClose">إغلاق</button></div>'+
+   '</div>';
+  $('#againBtn').onclick=renderFlowPick;
+  $('#doneClose').onclick=closeGame;
+}
+
+/* ---- Game 1: Breathing ---- */
+function startBreathing(root, done){
+  root.innerHTML=
+   '<div class="breath-stage">'+
+     '<div class="breath-circle" id="brCircle"><span id="brPhase">استعد</span></div>'+
+     '<div class="breath-dots" id="brDots"></div>'+
+     '<p class="breath-hint">اتبع حركة الدائرة: تتسع مع الشهيق، تثبت مع الحبس، وتصغر مع الزفير</p>'+
+     '<button class="btn btn-gold" id="brDone" style="display:none">إنهاء النشاط</button>'+
+   '</div>';
+  const circle=root.querySelector('#brCircle'), phase=root.querySelector('#brPhase'), dots=root.querySelector('#brDots');
+  const CYCLES=4; let c=0; const timers=[];
+  for(let i=0;i<CYCLES;i++) dots.appendChild(document.createElement('i'));
+  function setP(txt,scale,dur){ phase.textContent=txt; circle.style.transitionDuration=dur+'ms'; circle.style.transform='scale('+scale+')'; }
+  function cycle(){
+    if(c>=CYCLES){ finish(); return; }
+    dots.children[c].classList.add('on');
+    setP('شهيق...',1.45,4000);
+    timers.push(setTimeout(()=>{
+      setP('احبس',1.45,600);
+      timers.push(setTimeout(()=>{
+        setP('زفير...',1,6000);
+        timers.push(setTimeout(()=>{ c++; cycle(); },6000));
+      },2200));
+    },4000));
+  }
+  function finish(){
+    setP('أحسنت',1.15,800);
+    const b=root.querySelector('#brDone'); b.style.display='inline-flex';
+    b.onclick=()=>done({score:CYCLES+' دورات تنفس كاملة'});
+  }
+  timers.push(setTimeout(cycle,1200));
+  return ()=>timers.forEach(clearTimeout);
+}
+
+/* ---- Game 2: Bubbles ---- */
+function startBubbles(root, done){
+  const NEG=['توتر','غضب','قلق','ضغط','همّ','خوف'];
+  const POS=['هدوء','فرح','سلام','ثقة','أمل'];
+  let score=0,time=30,alive=true,spawnT=null,tickT=null;
+  root.innerHTML=
+   '<div class="bub-top"><span>النقاط: <b id="bubScore">0</b></span><span>الوقت: <b id="bubTime">30</b> ثانية</span></div>'+
+   '<div class="bub-hint">فرقِع فقاعات المشاعر السلبية (+10)، وتجنّب فقاعات المشاعر الإيجابية (−5)</div>'+
+   '<div class="bub-area" id="bubArea"></div><div id="bubEnd"></div>';
+  const area=root.querySelector('#bubArea');
+  function spawn(){
+    if(!alive) return;
+    const neg=Math.random()<0.62;
+    const word=neg?NEG[Math.floor(Math.random()*NEG.length)]:POS[Math.floor(Math.random()*POS.length)];
+    const b=document.createElement('button');
+    b.className='bubble '+(neg?'neg':'pos');
+    b.textContent=word;
+    b.style.right=(4+Math.random()*78)+'%';
+    b.style.animationDuration=(5.5+Math.random()*3)+'s';
+    b.onclick=()=>{
+      if(!alive) return;
+      score=neg?score+10:Math.max(0,score-5);
+      root.querySelector('#bubScore').textContent=score;
+      b.classList.add('pop'); setTimeout(()=>b.remove(),200);
+    };
+    area.appendChild(b);
+    setTimeout(()=>{ if(b.parentNode) b.remove(); },9000);
+    spawnT=setTimeout(spawn,620);
+  }
+  spawn();
+  tickT=setInterval(()=>{
+    time--; root.querySelector('#bubTime').textContent=time;
+    if(time<=0){
+      clearInterval(tickT); alive=false; clearTimeout(spawnT); area.innerHTML='';
+      root.querySelector('#bubEnd').innerHTML='<div class="game-win"><h4>انتهى الوقت!</h4><p>حصدت '+score+' نقطة — فرّغت شحناتك السلبية بنجاح.</p><button class="btn btn-gold" id="bubDone">إنهاء النشاط</button></div>';
+      root.querySelector('#bubDone').onclick=()=>done({score:score+' نقطة'});
+    }
+  },1000);
+  return ()=>{ alive=false; clearInterval(tickT); clearTimeout(spawnT); };
+}
+
+/* ---- Game 3: Memory ---- */
+function startMemory(root, done){
+  const words=['فرح','حزن','غضب','خوف','هدوء','امتنان'];
+  const deck=words.concat(words).sort(()=>Math.random()-.5);
+  let open=[],matched=0,moves=0,lock=false;
+  root.innerHTML='<div class="mem-head"><span>الحركات: <b id="memMoves">0</b></span><span>المطابقات: <b id="memMatch">0</b> / 6</span></div><div class="mem-grid" id="memGrid"></div><div id="memWin"></div>';
+  const grid=root.querySelector('#memGrid');
+  deck.forEach(w=>{
+    const el=document.createElement('button');
+    el.className='mem-card'; el.dataset.w=w;
+    el.innerHTML='<span class="mem-face mem-back">نماء</span><span class="mem-face mem-front">'+w+'</span>';
+    el.onclick=()=>{
+      if(lock||el.classList.contains('flip')||el.classList.contains('done')) return;
+      el.classList.add('flip'); open.push(el);
+      if(open.length===2){
+        moves++; root.querySelector('#memMoves').textContent=moves; lock=true;
+        if(open[0].dataset.w===open[1].dataset.w){
+          setTimeout(()=>{
+            open.forEach(o=>o.classList.add('done')); matched++;
+            root.querySelector('#memMatch').textContent=matched; open=[]; lock=false;
+            if(matched===6){
+              root.querySelector('#memWin').innerHTML='<div class="game-win"><h4>رائع! أكملت جميع المطابقات</h4><p>أنجزتها في '+moves+' حركة — تركيزك ممتاز.</p><button class="btn btn-gold" id="memDone">إنهاء النشاط</button></div>';
+              root.querySelector('#memDone').onclick=()=>done({score:moves+' حركة'});
+            }
+          },450);
+        } else {
+          setTimeout(()=>{ open.forEach(o=>o.classList.remove('flip')); open=[]; lock=false; },900);
+        }
+      }
+    };
+    grid.appendChild(el);
+  });
+  return ()=>{};
+}
+
+/* ---- Game 4: Gratitude ---- */
+function flowerSVG(color){
+  return '<svg viewBox="0 0 60 92"><path d="M30 90V42" stroke="#2f7d5b" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M30 64c-8-4-12-10-13-16 7 1 12 6 13 16z" fill="#3d9b72"/><path d="M30 70c8-4 12-10 13-16-7 1-12 6-13 16z" fill="#2f7d5b"/><g fill="'+color+'"><circle cx="30" cy="22" r="9"/><circle cx="18" cy="31" r="9"/><circle cx="42" cy="31" r="9"/><circle cx="22" cy="43" r="9"/><circle cx="38" cy="43" r="9"/></g><circle cx="30" cy="33" r="7" fill="#fff3d6"/></svg>';
+}
+function startGratitude(root, done){
+  let count=0;
+  root.innerHTML=
+   '<div class="grat">'+
+     '<p class="grat-q">اكتب شيئًا تشعر بالامتنان له اليوم ثم اضغط «ازرع» — ثلاث زهرات ويزهر بستانك:</p>'+
+     '<div class="grat-row"><input id="gratIn" maxlength="60" placeholder="أنا ممتن لـ..."><button class="btn btn-teal" id="gratAdd">ازرع</button></div>'+
+     '<div class="garden" id="garden"></div><div id="gratDone"></div>'+
+   '</div>';
+  const inp=root.querySelector('#gratIn'), garden=root.querySelector('#garden');
+  const colors=['#e6c15c','#e58aa5','#5cc0a6'];
+  function add(){
+    const v=inp.value.trim();
+    if(!v){ toast('اكتب شيئًا تشعر بالامتنان له أولًا','error'); return; }
+    const f=document.createElement('div');
+    f.className='flower pop';
+    f.innerHTML=flowerSVG(colors[count%3])+'<span>'+esc(v)+'</span>';
+    garden.appendChild(f); inp.value=''; count++;
+    if(count>=3){
+      inp.disabled=true; root.querySelector('#gratAdd').disabled=true;
+      root.querySelector('#gratDone').innerHTML='<div class="game-win"><h4>ازهر بستانك!</h4><p>الامتنان يفتح القلب للسعادة — احتفظ بهذه النِعم في ذاكرتك.</p><button class="btn btn-gold" id="grDone">إنهاء النشاط</button></div>';
+      root.querySelector('#grDone').onclick=()=>done({score:'3 زهرات امتنان'});
+    } else inp.focus();
+  }
+  root.querySelector('#gratAdd').onclick=add;
+  inp.addEventListener('keydown',e=>{ if(e.key==='Enter') add(); });
+  setTimeout(()=>inp.focus(),300);
+  return ()=>{};
+}
+
+/* ---- Game 5: Quiz ---- */
+function startQuiz(root, done){
+  let i=0,score=0;
+  function render(){
+    if(i>=QUIZ.length){
+      root.innerHTML='<div class="game-win"><h4>انتهى الاختبار</h4><p>نتيجتك: '+score+' من '+QUIZ.length+'</p><p class="quiz-note">'+(score>=4?'أنت خبير مشاعر بامتياز!':'قراءة المشاعر مهارة تتحسن بالممارسة — واصل التدرب.')+'</p><button class="btn btn-gold" id="qzDone">إنهاء النشاط</button></div>';
+      root.querySelector('#qzDone').onclick=()=>done({score:score+' / '+QUIZ.length});
+      return;
+    }
+    const item=QUIZ[i];
+    root.innerHTML='<div class="quiz"><div class="quiz-prog">السؤال '+(i+1)+' / '+QUIZ.length+'</div><h4 class="quiz-q">'+item.q+'</h4><div class="quiz-opts">'+item.opts.map((o,k)=>'<button class="quiz-opt" data-k="'+k+'">'+o+'</button>').join('')+'</div><div class="quiz-fb" id="qzFb"></div></div>';
+    root.querySelectorAll('.quiz-opt').forEach(btn=>{
+      btn.onclick=()=>{
+        const k=+btn.dataset.k;
+        root.querySelectorAll('.quiz-opt').forEach(b=>b.disabled=true);
+        if(k===item.a){ score++; btn.classList.add('ok'); root.querySelector('#qzFb').innerHTML='<span class="ok-t">إجابة صحيحة — أحسنت!</span>'; }
+        else { btn.classList.add('bad'); root.querySelectorAll('.quiz-opt')[item.a].classList.add('ok'); root.querySelector('#qzFb').innerHTML='<span class="bad-t">الإجابة الأدق: '+item.opts[item.a]+'</span>'; }
+        setTimeout(()=>{ i++; render(); },1400);
+      };
+    });
+  }
+  render();
+  return ()=>{};
+}
+
+/* ================= TEAM ================= */
+function memberWa(m){
+  const acc=getAccounts()[m.id];
+  return (acc&&acc.whatsapp)||m.wa||null;
+}
+function waLink(num,text){
+  const d=String(num).replace(/\D/g,'').replace(/^00/,'');
+  return 'https://wa.me/'+d+(text?'?text='+encodeURIComponent(text):'');
+}
+function buildTeam(){
+  const grid=$('#teamGrid'); grid.innerHTML='';
+  MEMBERS.forEach(m=>{
+    const wa=memberWa(m);
+    const card=document.createElement('div');
+    card.className='member-card reveal'+(m.admin?' admin':'');
+    card.innerHTML=
+      (m.admin?'<span class="admin-ribbon">المشرف العام</span>':'')+
+      '<div class="avatar" style="background:'+m.grad+'">'+m.initials+(m.admin?ICONS.crown:'')+'</div>'+
+      '<h3>'+m.honor+' '+m.name+'</h3>'+
+      '<p class="role">'+m.role+'</p>'+
+      '<div class="member-actions">'+
+        '<button class="btn btn-teal sm" data-act="login">دخول</button>'+
+        '<button class="btn btn-ghost dark sm" data-act="msg">مراسلة</button>'+
+        (wa?'<a class="btn btn-wa sm" target="_blank" href="'+waLink(wa,'مرحبًا '+m.honor+' '+m.name+'، أنا طالب من مدرسة رحابا وأود التواصل معك بخصوص: ')+'">'+ICONS.wa+' واتساب</a>':'')+
+      '</div>';
+    card.querySelector('[data-act=login]').onclick=()=>openAuth(m.id);
+    card.querySelector('[data-act=msg]').onclick=()=>openMsgModal(m.id);
+    grid.appendChild(card);
+  });
+  observeReveals();
+}
+
+/* ================= AUTH ================= */
+let session=store.get('namaa_session',null);
+if(session&&!findMember(session.memberId)) session=null;
+function updateNavAuth(){
+  const label=session?'لوحة التحكم':'دخول الأعضاء';
+  $('#navAuth').textContent=label; $('#mobileAuth').textContent=label;
+}
+function openAuth(memberId){
+  openModal('#authModal');
+  const sel=$('#authMember');
+  sel.innerHTML=MEMBERS.map(m=>'<option value="'+m.id+'">'+m.honor+' '+m.name+' — '+m.role+'</option>').join('');
+  if(memberId) sel.value=memberId;
+  sel.onchange=renderAuthBody;
+  renderAuthBody();
+}
+function renderAuthBody(){
+  const mid=$('#authMember').value, m=findMember(mid);
+  const acc=getAccounts()[mid], body=$('#authBody');
+  if(acc){
+    body.innerHTML=
+      '<p class="auth-note">مرحبًا مجددًا '+m.honor+' '+m.name+' — أدخل بياناتك للمتابعة إلى صفحتك.</p>'+
+      '<div class="field"><label>اسم المستخدم</label><input id="liUser" dir="ltr" autocomplete="username"></div>'+
+      '<div class="field"><label>كلمة المرور</label><input type="password" id="liPass"></div>'+
+      '<button class="btn btn-gold big full" id="liBtn">دخول</button>';
+    const tryLogin=()=>{
+      if($('#liUser').value.trim()===acc.username && $('#liPass').value===acc.pass){
+        closeModal('#authModal'); logActivity('دخول عضو', m.honor+' '+m.name+' دخل إلى صفحته');
+        openDashboard(mid); toast('أهلًا بك '+m.honor+' '+m.name,'success');
+      } else toast('بيانات الدخول غير صحيحة','error');
+    };
+    $('#liBtn').onclick=tryLogin;
+    $('#liPass').addEventListener('keydown',e=>{ if(e.key==='Enter') tryLogin(); });
+  } else {
+    body.innerHTML=
+      '<p class="auth-note">أول دخول لك يا '+m.honor+' '+m.name+' — أنشئ اسم المستخدم وكلمة المرور الخاصين بك الآن.</p>'+
+      '<div class="field"><label>اسم المستخدم (بالأحرف الإنجليزية)</label><input id="rgUser" dir="ltr" placeholder="username"></div>'+
+      '<div class="field"><label>كلمة المرور</label><input type="password" id="rgPass"></div>'+
+      '<div class="field"><label>تأكيد كلمة المرور</label><input type="password" id="rgPass2"></div>'+
+      '<div class="field"><label>رقم الواتساب للتواصل مع الطلاب</label><input id="rgWa" dir="ltr" inputmode="tel" value="'+(m.wa||'')+'" placeholder="009627XXXXXXXX"></div>'+
+      '<button class="btn btn-gold big full" id="rgBtn">إنشاء الحساب والدخول</button>';
+    $('#rgBtn').onclick=()=>{
+      const u=$('#rgUser').value.trim(), p1=$('#rgPass').value, p2=$('#rgPass2').value;
+      if(u.length<3){ toast('اسم المستخدم قصير جدًا','error'); return; }
+      if(p1.length<4){ toast('كلمة المرور 4 أحرف على الأقل','error'); return; }
+      if(p1!==p2){ toast('كلمتا المرور غير متطابقتين','error'); return; }
+      const accs=getAccounts();
+      accs[mid]={username:u, pass:p1, whatsapp:$('#rgWa').value.trim(), created:Date.now()};
+      store.set('namaa_accounts',accs);
+      closeModal('#authModal');
+      logActivity('x');
+};
+}
+}
+  /* ================= MESSAGING (STUDENT) ================= */
+function openMsgModal(memberId){
+  openModal('#msgModal');
+  $('#msgFormWrap').hidden=false; $('#msgDoneWrap').hidden=true;
+  const sel=$('#msgMember');
+  sel.innerHTML=MEMBERS.map(m=>'<option value="'+m.id+'">'+m.honor+' '+m.name+' — '+m.role+'</option>').join('');
+  if(memberId) sel.value=memberId;
+  updateMsgWaAlt();
+}
+function updateMsgWaAlt(){
+  const m=findMember($('#msgMember').value), wa=memberWa(m);
+  $('#msgWaAlt').innerHTML=wa?'<a class="linklike" target="_blank" href="'+waLink(wa,'مرحبًا، أنا طالب من مدرسة رحابا: ')+'">أو راسل '+m.honor+' '+m.name+' مباشرة عبر واتساب</a>':'';
+}
+  /* ================= DASHBOARD ================= */
+function openDashboard(memberId){
+  const m=findMember(memberId); if(!m) return;
+  session={memberId}; store.set('namaa_session',session);
+  const av=$('#dashAvatar'); av.textContent=m.initials; av.style.background=m.grad;
+  $('#dashName').textContent=m.honor+' '+m.name;
+  $('#dashRole').textContent=m.role;
+  buildDashTabs(m);
+  $('#dash').classList.add('open'); lockScroll();
+  updateNavAuth();
+}
+function closeDashboard(){ if($('#dash').classList.contains('open')){ $('#dash').classList.remove('open'); unlockScroll(); } }
+function unreadCount(mid){ return getMessages().filter(x=>x.memberId===mid&&!x.read).length; }
+function buildDashTabs(m){
+  const tabs=[];
+  if(m.admin) tabs.push({id:'overview',label:'نظرة عامة'},{id:'visitors',label:'سجل الزوار'},{id:'feelings',label:'سجل المشاعر'},{id:'gameslog',label:'سجل الألعاب'},{id:'allmsgs',label:'كل الرسائل'});
+  tabs.push({id:'inbox',label:'صندوق رسائلي'},{id:'settings',label:'الإعدادات'});
+  const wrap=$('#dashTabs'); wrap.innerHTML='';
+  tabs.forEach((t,i)=>{
+    const b=document.createElement('button');
+    b.className='dash-tab'+(i===0?' on':'');
+    b.textContent=t.label;
+    if(t.id==='inbox'){ const un=unreadCount(m.id); if(un) b.innerHTML+=' <span class="badge-n">'+arNum(un)+'</span>'; }
+    b.onclick=()=>{ wrap.querySelectorAll('.dash-tab').forEach(x=>x.classList.remove('on')); b.classList.add('on'); renderDash(m,t.id); };
+    wrap.appendChild(b);
+  });
+  renderDash(m,tabs[0].id);
+}
+function renderDash(m,tab){
+  const body=$('#dashBody');
+  if(tab==='inbox') renderInbox(m,body);
+  else if(tab==='settings') renderSettings(m,body);
+  else if(tab==='overview') renderOverview(body);
+  else if(tab==='visitors'){ body.innerHTML=visitorsTableHTML(); $('#expBtn').onclick=exportVisitorsCSV; }
+  else if(tab==='feelings'){ body.innerHTML=feelingsTableHTML(); $('#expBtn').onclick=exportFeelingsCSV; }
+  else if(tab==='gameslog'){ body.innerHTML=gamesTableHTML(); $('#expBtn').onclick=exportGamesCSV; }
+  else if(tab==='allmsgs'){ body.innerHTML=allMsgsTableHTML(); $('#expBtn').onclick=exportMsgsCSV; }
+}
+function emptyState(t,s){
+  return '<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg><h3>'+t+'</h3><p>'+s+'</p></div>';
+}
+function renderInbox(m,body){
+  const msgs=getMessages().filter(x=>x.memberId===m.id);
+  if(!msgs.length){ body.innerHTML=emptyState('لا توجد رسائل بعد','عندما يرسل الطلاب رسائلهم إليك ستظهر هنا لترد عليها.'); return; }
+  body.innerHTML='<div class="msg-list">'+msgs.map(msg=>
+    '<button class="msg-item '+(msg.read?'':'unread')+'" data-id="'+msg.id+'">'+
+      '<div class="msg-item-top"><b>'+esc(msg.studentName)+'</b><span class="msg-time">'+fmtTime(msg.time)+'</span></div>'+
+      '<div class="msg-item-sub">'+esc(msg.grade)+' — شعبة '+esc(msg.section)+(msg.replies.length?'<span class="rep-n">'+arNum(msg.replies.length)+' رد</span>':'')+(msg.read?'':'<span class="rep-n" style="background:rgba(214,69,65,.12);color:#a33">جديدة</span>')+'</div>'+
+      '<p class="msg-snip">'+esc(msg.text.slice(0,90))+(msg.text.length>90?'…':'')+'</p>'+
+    '</button>').join('')+'</div>';
+  body.querySelectorAll('.msg-item').forEach(el=>el.onclick=()=>openMessage(m,el.dataset.id,body));
+}
+function openMessage(m,id,body){
+  const msgs=getMessages(), msg=msgs.find(x=>x.id===id); if(!msg) return;
+  msg.read=true; store.set('namaa_messages',msgs);
+  const wa=msg.phone?waLink(msg.phone,'مرحبًا '+msg.studentName+'، معك '+m.honor+' '+m.name+' من فريق نماء — ردًا على رسالتك في موقع المدرسة: '):null;
+  body.innerHTML=
+   '<button class="back-btn" id="msgBack">→ عودة إلى الرسائل</button>'+
+   '<div class="msg-detail">'+
+     '<div class="msg-detail-head"><div><h3>'+esc(msg.studentName)+'</h3><p>'+esc(msg.grade)+' — شعبة '+esc(msg.section)+' · رمز المتابعة: <b dir="ltr">'+msg.code+'</b></p></div><span class="msg-time">'+fmtTime(msg.time)+'</span></div>'+
+     '<div class="bubble-msg student">'+esc(msg.text)+'</div>'+
+     (msg.phone
+       ? '<p class="msg-phone">هاتف الطالب: <b dir="ltr">'+esc(msg.phone)+'</b> <a class="btn btn-wa sm" target="_blank" href="'+wa+'">'+ICONS.wa+' رد عبر واتساب</a></p>'
+       : '<p class="msg-phone muted">لم يترك الطالب رقم واتساب — سيقرأ ردك برمز المتابعة: <b dir="ltr">'+msg.code+'</b></p>')+
+     '<div class="replies">'+msg.replies.map(r=>'<div class="bubble-msg me"><span class="rep-by">'+esc(r.by)+'</span>'+esc(r.text)+'<span class="rep-time">'+fmtTime(r.time)+'</span></div>').join('')+'</div>'+
+     '<div class="reply-box"><textarea id="repText" rows="3" placeholder="اكتب ردك وتوجيهك للطالب هنا..."></textarea><button class="btn btn-teal" id="repSend">حفظ الرد على الموقع</button></div>'+
+   '</div>';
+  $('#msgBack').onclick=()=>{ renderInbox(m,body); buildDashTabsRefresh(m); };
+  $('#repSend').onclick=()=>{
+    const t=$('#repText').value.trim();
+    if(!t){ toast('اكتب الرد أولًا','error'); return; }
+    const all=getMessages(), mm=all.find(x=>x.id===id);
+    mm.replies.push({text:t, time:Date.now(), by:m.honor+' '+m.name});
+    store.set('namaa_messages',all);
+    logActivity('رد على رسالة', m.honor+' '+m.name+' رد على الطالب '+mm.studentName);
+    toast('تم حفظ الرد — يمكن للطالب الاطلاع عليه برمز المتابعة','success');
+    openMessage(m,id,body);
+  };
+}
+function buildDashTabsRefresh(m){
+  const un=unreadCount(m.id);
+  $$('#dashTabs .dash-tab').forEach(t=>{
+    if(t.textContent.indexOf('صندوق')>-1) t.innerHTML='صندوق رسائلي'+(un?' <span class="badge-n">'+arNum(un)+'</span>':'');
+  });
+}
+  /* ================= ADMIN ================= */
+function statCard(label,val){ return '<div class="stat-card"><b>'+arNum(val)+'</b><span>'+label+'</span></div>'; }
+function renderOverview(body){
+  const v=store.get('namaa_visitors',{count:0,log:[]});
+  const f=store.get('namaa_feelings',[]), g=store.get('namaa_games',[]), ms=getMessages();
+  body.innerHTML=
+   '<div class="ov-grid">'+
+     statCard('إجمالي الزيارات',v.count)+statCard('مشاعر موثقة',f.length)+statCard('جلسات الألعاب',g.length)+
+     statCard('رسائل الطلاب',ms.length)+statCard('أعضاء الفريق',MEMBERS.length)+
+   '</div>'+
+   '<div class="ov-actions">'+
+     '<button class="btn btn-gold" id="ovWa">'+ICONS.wa+' إرسال التقرير إلى واتساب المشرف</button>'+
+     '<button class="btn btn-teal" id="ovCsv">'+ICONS.dl+' تنزيل سجل الزوار (Excel)</button>'+
+   '</div>'+
+   '<h3 class="ov-sub">آخر الحركات على الموقع</h3>'+
+   tableWrapHTML(['#','الوقت','نوع الحركة','التفاصيل'], v.log.slice(0,12).map((r,i)=>[i+1,fmtTime(r.time),r.type,r.detail]));
+  $('#ovWa').onclick=sendReportWa;
+  $('#ovCsv').onclick=exportVisitorsCSV;
+}
+ 
+  function tableWrapHTML(headers,rows){
+  return '<div class="table-wrap"><table class="excel"><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+
+   (rows.length?rows.map(r=>'<tr>'+r.map(c=>'<td>'+esc(String(c==null?'':c))+'</td>').join('')+'</tr>').join('')
+    :'<tr><td colspan="'+headers.length+'" class="empty-cell">لا توجد بيانات بعد</td></tr>')+'</tbody></table></div>';
+}
+function tableCard(title,note,headers,rows){
+  return '<div class="table-card"><div class="table-head"><h3>'+title+'</h3><button class="btn btn-teal sm" id="expBtn">'+ICONS.dl+' تنزيل Excel (CSV)</button></div>'+
+   (note?'<p class="muted" style="margin-bottom:14px">'+note+'</p>':'')+tableWrapHTML(headers,rows)+'</div>';
+}
+function visitorsTableHTML(){
+  const v=store.get('namaa_visitors',{count:0,log:[]});
+  return tableCard('سجل الزوار والحركات','يوثق هذا السجل جميع الحركات: الزيارات، المشاعر، الألعاب، الرسائل، ودخول الأعضاء.',
+    ['#','التاريخ والوقت','نوع الحركة','التفاصيل'],
+    v.log.map((r,i)=>[i+1,fmtTime(r.time),r.type,r.detail]));
+}
+  function feelingsTableHTML(){
+  const f=store.get('namaa_feelings',[]);
+  return tableCard('سجل عجلة المشاعر','مشاعر الطلاب الموثقة عبر عجلة المشاعر في الصفحة الرئيسية.',
+    ['#','الاسم','الصف','الشعبة','الشعور','الوقت'],
+    f.map((r,i)=>[i+1,r.name,r.grade,r.section,r.emotion,fmtTime(r.time)]));
+}
+function gamesTableHTML(){
+  const g=store.get('namaa_games',[]);
+  return tableCard('سجل ألعاب التعلم الانفعالي','جلسات الألعاب مع شعور الطالب قبل النشاط وبعده وتقييمه.',
+    ['#','الاسم','الصف','الشعبة','قبل النشاط','اللعبة','بعد النشاط','التقييم','وصف الطالب','الوقت'],
+    g.map((r,i)=>[i+1,r.name,r.grade,r.section,r.before,r.game,r.after,r.rating+' / 5',r.note,fmtTime(r.time)]));
+}
+function allMsgsTableHTML(){
+  const ms=getMessages();
+  return tableCard('جميع رسائل الطلاب','نظرة شاملة على رسائل الطلاب لكل أعضاء الفريق.',
+    ['#','الرمز','العضو','الطالب','الصف','الشعبة','الهاتف','الرسالة','الردود','مقروءة','الوقت'],
+    ms.map((r,i)=>{ const m=findMember(r.memberId); return [i+1,r.code,m?m.name:'—',r.studentName,r.grade,r.section,r.phone||'—',r.text,r.replies.length,r.read?'نعم':'لا',fmtTime(r.time)]; }));
+}
+  function exportCSV(name,headers,rows){
+  const all=[headers].concat(rows);
+  const csv='\uFEFF'+all.map(r=>r.map(c=>'"'+String(c==null?'':c).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  toast('تم تنزيل الملف — يفتح مباشرة في Excel','success');
+}
+function exportVisitorsCSV(){
+  const v=store.get('namaa_visitors',{count:0,log:[]});
+  exportCSV('visitors.csv',['#','التاريخ والوقت','نوع الحركة','التفاصيل'],v.log.map((r,i)=>[i+1,fmtTime(r.time),r.type,r.detail]));
+}
+function exportFeelingsCSV(){
+  const f=store.get('namaa_feelings',[]);
+  exportCSV('feelings.csv',['#','الاسم','الصف','الشعبة','الشعور','الوقت'],f.map((r,i)=>[i+1,r.name,r.grade,r.section,r.emotion,fmtTime(r.time)]));
+}
+function exportGamesCSV(){
+  const g=store.get('namaa_games',[]);
+  exportCSV('games.csv',['#','الاسم','الصف','الشعبة','قبل','اللعبة','بعد','التقييم','الوصف','الوقت'],g.map((r,i)=>[i+1,r.name,r.grade,r.section,r.before,r.game,r.after,r.rating,r.note,fmtTime(r.time)]));
+}
+function exportMsgsCSV(){
+  const ms=getMessages();
+  exportCSV('messages.csv',['#','الرمز','العضو','الطالب','الصف','الشعبة','الهاتف','الرسالة','عدد الردود','مقروءة','الوقت'],
+    ms.map((r,i)=>{ const m=findMember(r.memberId); return [i+1,r.code,m?m.name:'—',r.studentName,r.grade,r.section,r.phone||'',r.text,r.replies.length,r.read?'نعم':'لا',fmtTime(r.time)]; }));
+}
+  function sendReportWa(){
+  const v=store.get('namaa_visitors',{count:0,log:[]});
+  const f=store.get('namaa_feelings',[]), g=store.get('namaa_games',[]), ms=getMessages();
+  let txt='تقرير موقع نماء — مدرسة رحابا الثانوية الشاملة للبنين\n';
+  txt+='التاريخ: '+fmtTime(Date.now())+'\n';
+  txt+='إجمالي الزيارات: '+v.count+'\n';
+  txt+='سجلات المشاعر: '+f.length+'\n';
+  txt+='جلسات الألعاب: '+g.length+'\n';
+  txt+='رسائل الطلاب: '+ms.length+'\n\nآخر الحركات:\n';
+  v.log.slice(0,10).forEach(r=>{ txt+='• '+fmtTime(r.time)+' | '+r.type+' | '+r.detail+'\n'; });
+  window.open('https://wa.me/962781063127?text='+encodeURIComponent(txt),'_blank');
+  toast('يتم فتح واتساب لإرسال التقرير إلى المشرف العام','success');
+}
+</script>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import {initializeFirestore,doc,getDoc,setDoc,updateDoc,addDoc,collection,getDocs,onSnapshot,query,where,orderBy,limit,increment} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,sendPasswordResetEmail,EmailAuthProvider,reauthenticateWithCredential,updatePassword} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+const app=initializeApp({
+  apiKey:"AIzaSyBbhZCLST0Qim-q2x1bQVP8wvl1S1mwYHk",
+  authDomain:"namaa-rahaba.firebaseapp.com",
+  projectId:"namaa-rahaba",
+  storageBucket:"namaa-rahaba.firebasestorage.app",
+  messagingSenderId:"345406946480",
+  appId:"1:345406946480:web:2b61b398bc014f37a70f75"
+});
+const db=initializeFirestore(app,{experimentalAutoDetectLongPolling:true});
+const auth=getAuth(app);
+const ADMIN_UID='xEPsCoY2zyb6a3mLMa4nZTqp6Xq2';
+const CACHE={stats:{},feelings:[],games:[],messages:[],log:[],accts:{}};
+const SNAP={}, L={key:'',un:[]};
+const sig=m=>JSON.stringify([m.read,m.replies]);
+const AL='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const newCode=()=>'NM-'+Array.from(crypto.getRandomValues(new Uint8Array(10)),b=>AL[b%AL.length]).join('');
+const st=document.createElement('style');st.textContent='.code-big{font-size:1.4rem!important;letter-spacing:2px!important;word-break:break-all}';document.head.appendChild(st);
+function paintCounts(){
+  [['#heroVisits','visits'],['#statVisits','visits'],['#statFeelings','feelings'],['#statGames','games'],['#statMsgs','messages'],['#footVisits','visits']].forEach(([s,k])=>{
+    const el=$(s);if(!el)return;const v=CACHE.stats[k]||0;el.dataset.target=v;if(el.dataset.done==='1')el.textContent=arNum(v);
+  });
+}
+async function loadStats(){try{(await getDocs(collection(db,'stats'))).forEach(d=>CACHE.stats[d.id]=d.data().visits||0);}catch(e){}paintCounts();}
+async function bump(n){
+  const r=doc(db,'stats',n);
+  try{await updateDoc(r,{visits:increment(1)});}catch(e){try{await setDoc(r,{visits:1});}catch(_){}}
+  try{CACHE.stats[n]=(await getDoc(r)).data().visits;paintCounts();}catch(e){}
+}
+window.refreshCounts=paintCounts;
+window.logActivity=function(type,detail){
+  addDoc(collection(db,'activity'),{time:Date.now(),type,detail:detail||''}).catch(()=>{});
+  if(type==='زيارة')bump('visits');
+};
+const _get=store.get, _set=store.set;
+store.get=(k,d)=>{
+  switch(k){
+    case 'namaa_feelings':return CACHE.feelings.slice();
+    case 'namaa_games':return CACHE.games.slice();
+    case 'namaa_messages':return CACHE.messages.slice();
+    case 'namaa_visitors':return {count:CACHE.stats.visits||0,log:CACHE.log.slice()};
+    case 'namaa_accounts':return CACHE.accts;
+    case 'namaa_session':return null;
+  }
+  return _get(k,d);
+};
+store.set=(k,v)=>{
+  if(k==='namaa_feelings'||k==='namaa_games'){
+    const n=k==='namaa_games'?'games':'feelings';
+    addDoc(collection(db,n),v[0]).catch(()=>toast('تعذر حفظ البيانات','error'));bump(n);return;
+  }
+  if(k==='namaa_messages'){
+    v.forEach(m=>{if(SNAP[m.code]&&SNAP[m.code]!==sig(m)){SNAP[m.code]=sig(m);
+      updateDoc(doc(db,'messages',m.code),{read:m.read,replies:m.replies}).catch(()=>toast('تعذر الحفظ','error'));}});return;
+  }
+  if(['namaa_visitors','namaa_accounts','namaa_session'].includes(k))return;
+  _set(k,v);
+};
+  window.sendMessage=async function(){
+  const memberId=$('#msgMember').value,name=$('#msgName').value.trim(),grade=$('#msgGrade').value,section=$('#msgSection').value,phone=$('#msgPhone').value.trim(),text=$('#msgText').value.trim();
+  if(!name){toast('اكتب اسمك من فضلك','error');return;}
+  if(!grade||!section){toast('اختر الصف والشعبة','error');return;}
+  if(text.length<5){toast('اكتب رسالتك أولًا','error');return;}
+  const m=findMember(memberId),code=newCode(),btn=$('#msgSend');btn.disabled=true;
+  try{
+    await setDoc(doc(db,'messages',code),{id:code,code,memberId,studentName:name,grade,section,phone,text:text.slice(0,2000),time:Date.now(),read:false,replies:[]});
+    bump('messages');
+    logActivity('رسالة','رسالة من '+name+' ('+grade+'/'+section+') إلى '+m.honor+' '+m.name);
+    $('#msgCode').textContent=code;$('#msgFormWrap').hidden=true;$('#msgDoneWrap').hidden=false;
+    $('#msgText').value='';$('#msgPhone').value='';
+  }catch(e){toast('تعذر الإرسال، تحقق من الاتصال وحاول مجددًا','error');}
+  btn.disabled=false;
+};
+window.renderTrack=async function(){
+  const code=$('#trackInput').value.trim().toUpperCase().replace(/[^A-Z0-9-]/g,''),box=$('#trackResult');
+  if(!code){box.innerHTML='';return;}
+  let msg=null;
+  try{const s=await getDoc(doc(db,'messages',code));if(s.exists())msg=s.data();}catch(e){}
+  if(!msg){box.innerHTML='<div class="track-empty">لم نجد رسالة بهذا الرمز — تأكد من الرمز وحاول مجددًا.</div>';return;}
+  const m=findMember(msg.memberId);
+  box.innerHTML='<div class="track-card"><div class="msg-detail-head"><div><h3>'+esc(msg.studentName)+'</h3><p>إلى: '+m.honor+' '+m.name+' · '+fmtTime(msg.time)+'</p></div></div><div class="bubble-msg student">'+esc(msg.text)+'</div>'+
+    (msg.replies.length?msg.replies.map(r=>'<div class="bubble-msg me"><span class="rep-by">'+esc(r.by)+'</span>'+esc(r.text)+'<span class="rep-time">'+fmtTime(r.time)+'</span></div>').join(''):'<p class="muted" style="margin-top:10px">لم يصلك رد بعد — عد لاحقًا.</p>')+'</div>';
+};
+  async function memberOf(u){
+  if(u.uid===ADMIN_UID)return 'designer';
+  try{const s=await getDoc(doc(db,'users',u.uid));return s.exists()?s.data().memberId:null;}catch(e){return null;}
+}
+window.renderAuthBody=function(){
+  const f=$('#authMember').closest('.field');if(f)f.style.display='none';
+  $('#authModal .m-sub').textContent='سجّل الدخول بالبريد وكلمة المرور التي زوّدك بها المشرف العام.';
+  $('#authBody').innerHTML='<div class="field"><label>البريد الإلكتروني</label><input id="liUser" type="email" dir="ltr" autocomplete="username"></div><div class="field"><label>كلمة المرور</label><input id="liPass" type="password" autocomplete="current-password"></div><button class="btn btn-gold big full" id="liBtn">دخول</button><p class="muted" style="margin-top:14px;font-size:.85rem;text-align:center">نسيت كلمة المرور؟ <button class="linklike" id="liReset">إرسال رابط الاستعادة</button></p>';
+  const go=async()=>{
+    try{
+      const c=await signInWithEmailAndPassword(auth,$('#liUser').value.trim(),$('#liPass').value);
+      const mid=await memberOf(c.user);
+      if(!mid){await signOut(auth);toast('حسابك غير مربوط بعد، تواصل مع المشرف العام','error');return;}
+      session={memberId:mid};startListeners(mid,c.user.uid===ADMIN_UID);updateNavAuth();
+      const m=findMember(mid);closeModal('#authModal');logActivity('دخول عضو',m.honor+' '+m.name+' دخل إلى صفحته');
+      openDashboard(mid);toast('أهلًا بك '+m.honor+' '+m.name,'success');
+    }catch(e){toast('بيانات الدخول غير صحيحة','error');}
+  };
+  $('#liBtn').onclick=go;
+  $('#liPass').addEventListener('keydown',e=>{if(e.key==='Enter')go();});
+  $('#liReset').onclick=async()=>{const e=$('#liUser').value.trim();if(!e){toast('اكتب بريدك أولًا','error');return;}
+    try{await sendPasswordResetEmail(auth,e);toast('تم إرسال رابط الاستعادة إلى بريدك','success');}catch(x){toast('تعذر الإرسال','error');}};
+};
+function stopListeners(){L.un.forEach(u=>u());L.un=[];L.key='';}
+function startListeners(mid,admin){
+  if(L.key===mid+admin)return;stopListeners();L.key=mid+admin;
+  const err=e=>console.error(e);
+  const msgQ=admin?collection(db,'messages'):query(collection(db,'messages'),where('memberId','==',mid));
+  L.un.push(onSnapshot(msgQ,s=>{
+    CACHE.messages=s.docs.map(d=>d.data()).sort((a,b)=>b.time-a.time);
+    CACHE.messages.forEach(m=>SNAP[m.code]=sig(m));rerender();
+  },err));
+  if(admin){
+    const q=(n,max)=>query(collection(db,n),orderBy('time','desc'),limit(max));
+    L.un.push(onSnapshot(q('feelings',500),s=>{CACHE.feelings=s.docs.map(d=>d.data());rerender();},err));
+    L.un.push(onSnapshot(q('games',500),s=>{CACHE.games=s.docs.map(d=>d.data());rerender();},err));
+    L.un.push(onSnapshot(q('activity',500),s=>{CACHE.log=s.docs.map(d=>d.data());rerender();},err));
+  }
+}
+const TABS={'نظرة عامة':'overview','سجل الزوار':'visitors','سجل المشاعر':'feelings','سجل الألعاب':'gameslog','كل الرسائل':'allmsgs'};
+let rt=null;
+function rerender(){
+  clearTimeout(rt);rt=setTimeout(()=>{
+    if(!session||!$('#dash').classList.contains('open'))return;
+    const m=findMember(session.memberId),on=$('#dashTabs .dash-tab.on');if(!m||!on)return;
+    const t=on.textContent.trim(),body=$('#dashBody');
+    if(t.indexOf('صندوق')===0){if(!$('#dashBody .msg-detail')){renderInbox(m,body);}buildDashTabsRefresh(m);return;}
+    for(const k in TABS)if(t.indexOf(k)===0){renderDash(m,TABS[k]);return;}
+  },300);
+}
+onAuthStateChanged(auth,async u=>{
+  if(!u){stopListeners();session=null;CACHE.feelings=[];CACHE.games=[];CACHE.messages=[];CACHE.log=[];updateNavAuth();return;}
+  const mid=await memberOf(u);
+  if(!mid){session=null;updateNavAuth();return;}
+  session={memberId:mid};updateNavAuth();startListeners(mid,u.uid===ADMIN_UID);
+});
+  window.renderSettings=function(m,body){
+  const wa=(CACHE.accts[m.id]||{}).whatsapp||m.wa||'';
+  body.innerHTML='<div class="settings-grid">'+
+   '<div class="set-card"><h3>رقم الواتساب للتواصل</h3><p class="muted">عند حفظ رقمك يظهر زر واتساب في بطاقتك بالصفحة الرئيسية.</p><div class="field"><label>الرقم مع المفتاح الدولي</label><input id="setWa" dir="ltr" inputmode="tel" placeholder="009627XXXXXXXX" value="'+esc(wa)+'"></div><button class="btn btn-teal" id="setWaSave">حفظ الرقم</button></div>'+
+   '<div class="set-card"><h3>تغيير كلمة المرور</h3><div class="field"><label>الحالية</label><input type="password" id="setOld"></div><div class="field"><label>الجديدة</label><input type="password" id="setNew"></div><button class="btn btn-teal" id="setPassSave">تحديث كلمة المرور</button></div>'+
+   (m.admin?'<div class="set-card"><h3>ربط حساب عضو</h3><p class="muted">أنشئ الحساب في Firebase (Authentication)، ثم انسخ الـ User UID هنا واختر صاحبه.</p><div class="field"><label>العضو</label><select id="lnkMember">'+MEMBERS.filter(x=>!x.admin).map(x=>'<option value="'+x.id+'">'+x.honor+' '+x.name+'</option>').join('')+'</select></div><div class="field"><label>User UID</label><input id="lnkUid" dir="ltr"></div><button class="btn btn-gold" id="lnkSave">ربط الحساب</button></div>':'')+'</div>';
+  $('#setWaSave').onclick=async()=>{
+    try{await setDoc(doc(db,'members',m.id),{whatsapp:$('#setWa').value.trim()},{merge:true});
+      CACHE.accts[m.id]={whatsapp:$('#setWa').value.trim()};buildTeam();toast('تم حفظ الرقم','success');}catch(e){toast('تعذر الحفظ','error');}
+  };
+  $('#setPassSave').onclick=async()=>{
+    const n=$('#setNew').value;if(n.length<6){toast('الجديدة 6 أحرف على الأقل','error');return;}
+    try{const u=auth.currentUser;await reauthenticateWithCredential(u,EmailAuthProvider.credential(u.email,$('#setOld').value));
+      await updatePassword(u,n);toast('تم تحديث كلمة المرور','success');$('#setOld').value=$('#setNew').value='';}
+    catch(e){toast('كلمة المرور الحالية غير صحيحة','error');}
+  };
+  if(m.admin)$('#lnkSave').onclick=async()=>{
+    const uid=$('#lnkUid').value.trim();if(uid.length<20){toast('الصق الـ UID كاملًا','error');return;}
+    try{await setDoc(doc(db,'users',uid),{memberId:$('#lnkMember').value});toast('تم ربط الحساب','success');$('#lnkUid').value='';}
+    catch(e){toast('تعذر الربط','error');}
+  };
+};
+loadStats();
+getDocs(collection(db,'members')).then(s=>{s.forEach(d=>CACHE.accts[d.id]={whatsapp:d.data().whatsapp});buildTeam();}).catch(()=>{});
+document.addEventListener('DOMContentLoaded',()=>{
+  $('#dashLogout').onclick=async()=>{await signOut(auth);session=null;closeDashboard();updateNavAuth();toast('تم تسجيل الخروج');};
+});
+</script>
+</body>
+</html>
