@@ -1890,7 +1890,8 @@ onAuthStateChanged(auth,async u=>{
     catch(e){toast('تعذر الربط','error');}
   };
 };
-loadStats();
+GRADES.splice(0,GRADES.length,'السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر');
+  loadStats();
 getDocs(collection(db,'members')).then(s=>{s.forEach(d=>CACHE.accts[d.id]={whatsapp:d.data().whatsapp});buildTeam();}).catch(()=>{});
 document.addEventListener('DOMContentLoaded',()=>{
   $('#dashLogout').onclick=async()=>{await signOut(auth);session=null;closeDashboard();updateNavAuth();toast('تم تسجيل الخروج');};
