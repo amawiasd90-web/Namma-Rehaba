@@ -1952,5 +1952,67 @@ getDocs(collection(db,'members')).then(s=>{s.forEach(d=>CACHE.accts[d.id]=d.data
   $('#dashLogout').onclick=async()=>{await signOut(auth);session=null;closeDashboard();updateNavAuth();toast('تم تسجيل الخروج');};
 });
 </script>
+  <script type="module">
+import {getApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import {getFirestore,collection,getDocs,addDoc,deleteDoc,doc,query,orderBy,limit} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+const db=getFirestore(getApp());
+let NEWS=[];
+const nst=document.createElement('style');
+nst.textContent='.news-bar{background:var(--deep);color:var(--gold3);overflow:hidden;padding:10px 0;margin-top:30px;font-family:var(--font-h);font-weight:700}.news-bar .tag{position:absolute;z-index:2}.news-track{display:flex;gap:40px;width:max-content;animation:marq 45s linear infinite;direction:ltr}.news-track span{display:flex;gap:40px;white-space:nowrap}.news-track em{font-style:normal;color:var(--gold2)}.news-sec{padding:40px 0 10px}.news-row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 16px}.news-card{flex:0 0 min(320px,82%);scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}.news-card img{width:100%;height:180px;object-fit:cover}.news-card .nb{padding:16px 18px}.news-card small{color:var(--teal);font-weight:700}.news-card h3{font-size:1.05rem;color:var(--deep);margin:4px 0}.news-card p{color:var(--mut);font-size:.9rem}';
+document.head.appendChild(nst);
+const wrap=document.createElement('div');wrap.id='newsWrap';wrap.hidden=true;
+wrap.innerHTML='<div class="news-bar"><div class="news-track" id="newsTrack"></div></div><section class="news-sec"><div class="container"><div class="sec-head" style="margin-bottom:20px"><span class="kicker">آخر المستجدات</span><h2>أخبار وفعاليات نماء</h2></div><div class="news-row" id="newsRow"></div></div></section>';
+$('.tip-strip').after(wrap);
+function render(){
+  if(!NEWS.length){wrap.hidden=true;return;}
+  wrap.hidden=false;
+  const t=NEWS.map(n=>esc(n.title)).join(' <em>◆</em> ');
+  $('#newsTrack').innerHTML='<span>'+t+' <em>◆</em></span><span>'+t+' <em>◆</em></span>';
+  $('#newsRow').innerHTML=NEWS.map(n=>'<article class="news-card">'+(n.image&&n.image.indexOf('data:image/')===0?'<img src="'+n.image+'" alt="">':'')+'<div class="nb"><small>'+fmtTime(n.time)+'</small><h3>'+esc(n.title)+'</h3>'+(n.text?'<p>'+esc(n.text)+'</p>':'')+'</div></article>').join('');
+}
+async function load(){
+  try{const s=await getDocs(query(collection(db,'news'),orderBy('time','desc'),limit(8)));NEWS=s.docs.map(d=>Object.assign({id:d.id},d.data()));}catch(e){}
+  render();
+}
+load();
+    const _rs2=window.renderSettings;
+window.renderSettings=function(m,body){
+  _rs2(m,body);
+  if(!m.admin)return;
+  let img='';
+  body.querySelector('.settings-grid').insertAdjacentHTML('afterbegin',
+   '<div class="set-card" style="grid-column:1/-1"><h3>إدارة الأخبار والفعاليات</h3>'+
+   '<div class="field"><label>العنوان</label><input id="nwTitle" maxlength="90"></div>'+
+   '<div class="field"><label>التفاصيل (اختياري)</label><textarea id="nwText" rows="3" maxlength="400"></textarea></div>'+
+   '<div class="field"><label>صورة (اختياري)</label><input type="file" id="nwFile" accept="image/*"></div>'+
+   '<img id="nwPrev" alt="" style="display:none;width:140px;border-radius:14px;margin-bottom:12px">'+
+   '<button class="btn btn-gold" id="nwAdd">نشر الخبر</button><div id="nwList" style="margin-top:18px"></div></div>');
+  const list=()=>{
+    $('#nwList').innerHTML=NEWS.map(n=>'<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)"><span>'+esc(n.title)+'</span><button class="btn btn-ghost dark sm" data-del="'+n.id+'">حذف</button></div>').join('')||'<p class="muted">لا توجد أخبار منشورة.</p>';
+    $$('#nwList [data-del]').forEach(b=>b.onclick=async()=>{
+      if(!confirm('حذف هذا الخبر؟'))return;
+      try{await deleteDoc(doc(db,'news',b.dataset.del));await load();list();toast('تم الحذف','success');}catch(e){toast('تعذر الحذف','error');}
+    });
+  };
+  list();
+  $('#nwFile').onchange=e=>{
+    const f=e.target.files[0];if(!f)return;const r=new FileReader();
+    r.onload=()=>{const im=new Image();im.onload=()=>{
+      const w=Math.min(800,im.width),h=Math.round(im.height*w/im.width),c=document.createElement('canvas');
+      c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);
+      img=c.toDataURL('image/jpeg',0.68);$('#nwPrev').src=img;$('#nwPrev').style.display='block';};im.src=r.result;};
+    r.readAsDataURL(f);
+  };
+  $('#nwAdd').onclick=async()=>{
+    const title=$('#nwTitle').value.trim();
+    if(!title){toast('اكتب عنوان الخبر','error');return;}
+    try{
+      await addDoc(collection(db,'news'),{title,text:$('#nwText').value.trim(),image:img,time:Date.now()});
+      $('#nwTitle').value=$('#nwText').value=$('#nwFile').value='';img='';$('#nwPrev').style.display='none';
+      await load();list();toast('تم نشر الخبر','success');
+    }catch(e){toast('تعذر النشر','error');}
+  };
+};
+</script>
 </body>
 </html>
